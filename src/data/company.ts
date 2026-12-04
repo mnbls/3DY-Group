@@ -12,18 +12,18 @@ export const COMPANY = {
   /** Kalimat besar di beranda; `highlight` tampil miring dan beraksen oranye. */
   intro: {
     before: "3DY Group menaungi perusahaan-perusahaan yang ",
-    highlight: "menghubungkan teknologi dan layanan",
-    after: " untuk mendorong pertumbuhan bisnis.",
+    highlight: "menyediakan peralatan kantor",
+    after: " untuk mendukung bisnis perusahaan.",
   },
   /** Angka tambahan di beranda, tampil setelah jumlah anak perusahaan dan bidang usaha. */
   extraStats: [] as Stat[],
   // Contoh: { value: "2018", label: "Tahun berdiri" }, { value: "250", unit: "+", label: "Karyawan" }
-  tagline: "Perusahaan holding yang menaungi anak-anak perusahaan di bidang teknologi, keamanan, dan otomotif.",
+  tagline: "Perusahaan holding yang menaungi anak-anak perusahaan penyedia peralatan kantor untuk mendukung bisnis perusahaan.",
   profile: [
-    "3DY Group adalah perusahaan holding yang berkomitmen menghadirkan solusi inovatif dan berkualitas tinggi di berbagai sektor industri. Melalui anak-anak perusahaannya, grup ini bergerak di bidang keamanan dan surveillance, data center, jaringan, kolaborasi dan video conference, pengadaan perangkat kantor, hingga otomotif.",
-    "Setiap anak perusahaan dikelola oleh tim yang ahli di bidangnya, sementara 3DY Group memastikan semuanya berjalan dengan standar kualitas yang sama. Dengan layanan yang saling terhubung, mitra dan klien dapat bekerja dengan satu grup untuk berbagai kebutuhan bisnis.",
+    "3DY Group adalah perusahaan holding yang menaungi anak-anak perusahaan penyedia peralatan kantor. Melalui anak-anak perusahaannya, grup ini membantu perusahaan memenuhi kebutuhan peralatan kerja yang mendukung kelancaran bisnisnya.",
+    "Setiap anak perusahaan dikelola oleh tim yang ahli di bidangnya, sementara 3DY Group memastikan semuanya berjalan dengan standar kualitas yang sama. Dengan layanan yang saling terhubung, mitra dan klien dapat bekerja dengan satu grup untuk berbagai kebutuhan peralatan kantor.",
   ],
-  vision: "Menjadi grup perusahaan terpercaya yang menghubungkan teknologi dan layanan untuk mendorong pertumbuhan bisnis di Indonesia.",
+  vision: "Menjadi grup perusahaan terpercaya yang menyediakan peralatan kantor untuk mendukung pertumbuhan bisnis perusahaan di Indonesia.",
   mission: [
     "Menghadirkan solusi yang andal dan berkualitas melalui setiap anak perusahaan.",
     "Mengembangkan tenaga ahli yang kompeten dan berintegritas.",

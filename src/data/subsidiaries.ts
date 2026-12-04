@@ -27,7 +27,7 @@ export const SECTORS: Sector[] = [
   { id: "it", label: "Teknologi Informasi", short: "IT", description: "Solusi dan inovasi teknologi informasi." },
   { id: "security", label: "Keamanan", short: "Keamanan", description: "Layanan pengamanan dan sistem keamanan." },
   { id: "other", label: "Bidang usaha lain", short: "Lainnya", description: "Anak perusahaan dengan bidang usaha lain di bawah 3DY Group." },
-  // Tambahkan bidang baru di sini, mis. { id: "otomotif", label: "Otomotif", short: "Otomotif", description: "..." }
+  // Tambahkan bidang baru di sini, mis. { id: "perabot", label: "Perabot kantor", short: "Perabot", description: "..." }
 ]
 
 export type Subsidiary = {

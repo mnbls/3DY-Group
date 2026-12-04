@@ -31,6 +31,7 @@
 - [x] Halaman Anak Perusahaan: daftar dengan filter bidang usaha, dan profil per perusahaan
 - [x] Berita & Artikel: daftar dan halaman baca, 3 artikel contoh yang sudah ditulis lengkap
 - [x] Halaman Kontak dengan formulir
+- [x] Pemosisian: anak perusahaan = penyedia peralatan kantor yang mendukung bisnis perusahaan (konfirmasi pemilik, 4 Des 2026); teks hero, profil, footer, dan meta diselaraskan
 - [x] Data 4 anak perusahaan asli (nama): PT NTI Nusantara Tridaya Inovasi, PT MGK Mega Garda Kencana, PT TPS, PT WANI
 
 ### Fase 3 — Desain
@@ -68,7 +69,7 @@ Urut menurut dampak. Tanpa ini situs tampil publik dengan isi contoh.
 
 | # | Kebutuhan | Berkas | Keadaan sekarang |
 |---|---|---|---|
-| 1 | **Bidang usaha** tiap anak perusahaan. NTI dan MGK **ditebak** dari nama ("Inovasi", "Garda"); TPS dan WANI belum diketahui (masuk "Bidang usaha lain") | `data/subsidiaries.ts` | tebakan / kosong |
+| 1 | **Bidang/kategori usaha** tiap anak perusahaan. Secara umum semuanya penyedia peralatan kantor, tetapi kategori produk tiap perusahaan belum diketahui. NTI dan MGK **ditebak** dari nama ("Inovasi", "Garda") ke "Teknologi Informasi" dan "Keamanan"; TPS dan WANI masuk "Bidang usaha lain". Bidang di `SECTORS` mungkin perlu diganti menjadi kategori peralatan kantor | `data/subsidiaries.ts` | tebakan / kosong |
 | 2 | **Nama lengkap** PT TPS dan PT WANI (singkatan dari apa) | `data/subsidiaries.ts` | hanya singkatan |
 | 3 | **Deskripsi, profil, dan fokus usaha** tiap anak perusahaan | `data/subsidiaries.ts` | placeholder "akan ditambahkan" |
 | 4 | **Foto** anak perusahaan (persegi, min. 900×900), foto hero, dan foto pengantar | `public/subsidiaries/`, `index.html`, `features/home/statement.tsx` | stok Unsplash |
@@ -77,7 +78,7 @@ Urut menurut dampak. Tanpa ini situs tampil publik dengan isi contoh.
 | 7 | **Profil, visi, misi, nilai** yang disetujui | `data/company.ts` | draf dari teks situs lama |
 | 8 | Tahun berdiri, jumlah karyawan, kota/cabang, sertifikasi, tonggak perjalanan | `data/company.ts` | kosong (bagian tersembunyi) |
 | 9 | **Logo** 3DY Group dan anak perusahaan | `partials/nav.html`, `public/` | hanya teks + titik oranye |
-| 10 | Sektor **Otomotif**: apakah masih relevan? | `index.html` (hero, `<title>`, `<meta>`), `partials/footer.html` | masih disebut, padahal tak ada anak perusahaannya |
+| 10 | ~~Sektor Otomotif~~ **Selesai (4 Des 2026):** pemilik menjelaskan anak perusahaan adalah penyedia peralatan kantor yang mendukung bisnis perusahaan; semua sebutan otomotif dihapus dari hero, judul, meta, footer, dan profil | `index.html`, `partials/`, `data/company.ts` | diperbarui |
 
 ## Keputusan penting
 
@@ -105,7 +106,7 @@ Urut menurut dampak. Tanpa ini situs tampil publik dengan isi contoh.
 ## Langkah berikutnya (usulan)
 
 1. Kumpulkan data pada tabel "Yang belum" nomor 1–5, isi `src/data/`, lalu push.
-2. Putuskan nasib sektor Otomotif dan perbarui teks hero, judul, dan deskripsi.
+2. Tentukan kategori peralatan kantor tiap anak perusahaan, lalu sesuaikan daftar bidang usaha (`SECTORS`).
 3. Sambungkan formulir kontak (BACKEND.md).
 4. Ganti foto stok dengan foto asli; tambahkan logo.
 5. Tambahkan halaman **Karier** (jalur pelamar kerja belum ada) dan kontak lengkap di footer.

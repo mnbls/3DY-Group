@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id" class="no-js">
+<head>
+<!--#include head.html -->
+  <title>Hubungi Kami | 3DY Group</title>
+  <meta name="description" content="Kontak kantor pusat 3DY Group untuk informasi umum, kerja sama, media, dan pertanyaan seputar anak perusahaan.">
+  <meta property="og:title" content="Hubungi Kami | 3DY Group">
+  <meta property="og:description" content="Kontak kantor pusat 3DY Group untuk informasi umum, kerja sama, media, dan pertanyaan seputar anak perusahaan.">
+</head>
+<body>
+<!--#include nav.html -->
+
+<main id="konten" class="page">
+  <header class="wrap page-head">
+    <h1>Hubungi kami</h1>
+    <p class="lead">Untuk informasi umum, kerja sama, media, atau pertanyaan tentang salah satu anak perusahaan kami.</p>
+  </header>
+
+  <section class="contact contact--page" aria-label="Kontak dan formulir">
+    <div class="wrap contact__grid">
+      <div>
+        <h2>Kantor pusat</h2>
+        <!-- TODO: ganti dengan data kontak resmi 3DY Group -->
+        <dl class="contact__info">
+          <div><dt>Alamat</dt><dd>Alamat kantor pusat 3DY Group</dd></div>
+          <div><dt>Email</dt><dd>email@perusahaan.com</dd></div>
+          <div><dt>Telepon</dt><dd>+62 xxx xxxx xxxx</dd></div>
+          <div><dt>Jam kerja</dt><dd>Hari dan jam kerja kantor</dd></div>
+        </dl>
+      </div>
+      <form class="form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="f-name">Nama</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-company">Instansi atau perusahaan</label>
+          <input id="f-company" name="company" type="text" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="f-topic">Keperluan</label>
+          <select id="f-topic" name="topic">
+            <option>Informasi umum</option>
+            <option>Kerja sama dan kemitraan</option>
+            <option>Pertanyaan untuk anak perusahaan</option>
+            <option>Karier</option>
+            <option>Media dan publikasi</option>
+          </select>
+        </div>
+        <div class="field field--full">
+          <label for="f-msg">Pesan</label>
+          <textarea id="f-msg" name="message" rows="5" required placeholder="Bila pesan ditujukan ke anak perusahaan tertentu, sebutkan namanya."></textarea>
+        </div>
+        <button type="submit" class="btn btn--accent field--full">Kirim pesan</button>
+        <p class="form__status field--full" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!--#include footer.html -->
+</body>
+</html>

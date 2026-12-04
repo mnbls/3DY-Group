@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id" class="no-js">
+<head>
+<!--#include head.html -->
+  <title>3DY Group | Perusahaan Holding Teknologi, Keamanan, dan Otomotif</title>
+  <meta name="description" content="3DY Group adalah perusahaan holding yang menaungi anak-anak perusahaan di bidang surveillance dan security, data center, jaringan, kolaborasi dan video conference, perangkat kantor, dan otomotif.">
+  <meta property="og:title" content="3DY Group">
+  <meta property="og:description" content="Perusahaan holding yang menaungi anak-anak perusahaan di bidang teknologi, keamanan, dan otomotif.">
+</head>
+<body>
+<!--#include nav.html -->
+
+<main id="konten">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__media" aria-hidden="true">
+      <!-- TODO: ganti dengan foto 3DY Group (gedung, kantor, atau proyek). Foto sementara dari Unsplash. -->
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=75" alt="" width="2000" height="1333" fetchpriority="high">
+    </div>
+    <div class="wrap hero__inner">
+      <p class="mono-label hero__eyebrow"><span class="dot" aria-hidden="true"></span>Perusahaan holding · Teknologi, keamanan, dan otomotif</p>
+      <h1 id="hero-title" class="display">Satu grup.<br><span>Banyak keahlian.</span></h1>
+      <p class="hero__lead">3DY Group menaungi perusahaan-perusahaan di bidang teknologi, keamanan, dan otomotif, dengan satu standar kualitas.</p>
+      <div class="hero__cta">
+        <a class="btn" href="/anak-perusahaan.html">Kenali anak perusahaan <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--dark" href="/tentang.html">Tentang kami <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <a class="hero__scroll mono-label" href="#pengantar">Scroll</a>
+    <p class="hero__side mono-label" aria-hidden="true">3DY Group — Holding</p>
+  </section>
+
+  <!-- PENGANTAR + ANGKA (React: src/home-sections.tsx, data: src/data/company.ts) -->
+  <section class="statement" id="pengantar" aria-label="Tentang 3DY Group">
+    <div class="wrap"><div id="home-statement"></div></div>
+  </section>
+
+  <!-- BIDANG USAHA -->
+  <section class="section areas" aria-labelledby="areas-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="mono-label">Bidang usaha</p>
+        <h2 id="areas-title" class="display">Bidang yang kami naungi</h2>
+        <p class="lead">Setiap bidang dikelola anak perusahaan yang fokus dan berpengalaman di bidangnya.</p>
+      </div>
+      <div id="home-areas"></div>
+    </div>
+  </section>
+
+  <!-- ANAK PERUSAHAAN: kartu bertumpuk (data: src/data/subsidiaries.ts) -->
+  <section class="section works" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="mono-label">Anak perusahaan</p>
+        <h2 id="works-title" class="display">Perusahaan di bawah satu grup</h2>
+        <p class="lead">Kenali perusahaan-perusahaan yang bernaung di bawah 3DY Group.</p>
+      </div>
+      <div id="home-works"></div>
+      <p class="works__more"><a class="link-arrow" href="/anak-perusahaan.html">Lihat semua anak perusahaan</a></p>
+    </div>
+  </section>
+
+  <!-- ANGKA -->
+  <section class="stats-band" aria-label="3DY Group dalam angka">
+    <div class="wrap"><div id="home-stats"></div></div>
+  </section>
+
+  <!-- NILAI -->
+  <section class="section values" aria-labelledby="values-title">
+    <div class="wrap values__grid">
+      <div class="values__head">
+        <p class="mono-label">Cara kami bekerja</p>
+        <h2 id="values-title" class="display">Nilai yang kami pegang</h2>
+        <p class="lead">Satu pegangan yang sama untuk setiap perusahaan di dalam grup.</p>
+      </div>
+      <div id="home-values"></div>
+    </div>
+  </section>
+
+  <!-- VISI -->
+  <section class="pull" aria-label="Visi 3DY Group">
+    <div class="wrap"><div id="home-quote"></div></div>
+  </section>
+
+  <!-- BERITA & ARTIKEL (React: src/articles-app.tsx, data: src/data/articles.ts) -->
+  <section class="section" aria-labelledby="artikel-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="mono-label">Wawasan</p>
+          <h2 id="artikel-title" class="display">Berita dan artikel</h2>
+        </div>
+        <a class="link-arrow" href="/artikel.html">Lihat semua</a>
+      </div>
+      <div id="artikel-terbaru"></div>
+    </div>
+  </section>
+
+  <!-- AJAKAN -->
+  <section class="cta-big" aria-labelledby="ajak-title">
+    <div class="wrap">
+      <h2 id="ajak-title" class="display">Ingin bekerja sama dengan 3DY Group?</h2>
+      <div class="hero__cta">
+        <a class="btn" href="/kontak.html">Hubungi kami <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--dark" href="/tentang.html#struktur">Lihat struktur grup <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!--#include footer.html -->
+</body>
+</html>

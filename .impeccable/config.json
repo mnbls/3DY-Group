@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T16:19:37.341Z",
+        "reason": "Claude: false positive; CSS loads via src/main.tsx so the static scan sees unstyled HTML; rendered-page detect does not report it (page h1/h2 up to 3.2rem vs 17px body)"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-04T05:15:55.044Z",
+        "reason": "Claude: pattern comes from the Dribbble reference the user asked to follow (mono eyebrow with dot above the giant headline)"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-04T05:15:55.917Z",
+        "reason": "Claude: pattern comes from the Dribbble reference the user asked to follow (mono labels above section headings)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+# dependensi dan hasil build
+node_modules/
+dist/
+
+# berkas lokal
+.claude/
+.impeccable/live/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

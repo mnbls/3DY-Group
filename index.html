@@ -19,7 +19,9 @@
     </div>
     <div class="wrap hero__inner">
       <p class="mono-label hero__eyebrow"><span class="dot" aria-hidden="true"></span>Perusahaan holding · Teknologi, keamanan, dan otomotif</p>
-      <h1 id="hero-title" class="display">Satu grup.<br><span>Banyak keahlian.</span></h1>
+      <h1 id="hero-title" class="sr-only">3DY Group</h1>
+      <!-- Judul cair (React: src/components/ui/liquid-text.tsx). Teks di dalamnya tampil bila JavaScript mati. -->
+      <div id="hero-liquid" class="hero__liquid" aria-hidden="true"><span class="hero__fallback display">3DY GROUP</span></div>
       <p class="hero__lead">3DY Group menaungi perusahaan-perusahaan di bidang teknologi, keamanan, dan otomotif, dengan satu standar kualitas.</p>
       <div class="hero__cta">
         <a class="btn" href="/anak-perusahaan.html">Kenali anak perusahaan <span aria-hidden="true">↗</span></a>
@@ -47,15 +49,15 @@
     </div>
   </section>
 
-  <!-- ANAK PERUSAHAAN: kartu bertumpuk (data: src/data/subsidiaries.ts) -->
+  <!-- ANAK PERUSAHAAN: carousel melengkung (React: src/components/ui/arc-carousel.tsx, data: src/data/subsidiaries.ts) -->
   <section class="section works" aria-labelledby="works-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="mono-label">Anak perusahaan</p>
-        <h2 id="works-title" class="display">Perusahaan di bawah satu grup</h2>
-        <p class="lead">Kenali perusahaan-perusahaan yang bernaung di bawah 3DY Group.</p>
+        <h2 id="works-title" class="display">Anak perusahaan. <span class="hint"><span class="hint__fine">Geser atau gulir.</span><span class="hint__touch">Geser untuk menjelajah.</span></span></h2>
       </div>
-      <div id="home-works"></div>
+    </div>
+    <div id="home-arc"></div>
+    <div class="wrap">
       <p class="works__more"><a class="link-arrow" href="/anak-perusahaan.html">Lihat semua anak perusahaan</a></p>
     </div>
   </section>

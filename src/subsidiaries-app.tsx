@@ -148,14 +148,16 @@ function SubsidiaryProfile({ s }: { s: Subsidiary }) {
         </section>
 
         <aside className="profile-aside">
-          <section aria-labelledby="fokus-title">
-            <h2 id="fokus-title">Fokus usaha</h2>
-            <ul className="focus-list">
-              {s.focus.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-          </section>
+          {s.focus.length ? (
+            <section aria-labelledby="fokus-title">
+              <h2 id="fokus-title">Fokus usaha</h2>
+              <ul className="focus-list">
+                {s.focus.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           {s.brands?.length ? (
             <section aria-labelledby="merek-title">
               <h2 id="merek-title">Merek yang ditangani</h2>

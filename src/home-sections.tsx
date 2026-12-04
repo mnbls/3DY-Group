@@ -1,4 +1,6 @@
 import { ArrowUpRight } from "lucide-react"
+import ArcCarousel, { type ArcItem } from "@/components/ui/arc-carousel"
+import LiquidText from "@/components/ui/liquid-text"
 import { COMPANY, type Stat } from "@/data/company"
 import { SUBSIDIARIES, activeSectors, initials, sectorOf, sectorUrl, subsidiaryUrl } from "@/data/subsidiaries"
 
@@ -79,41 +81,18 @@ export function HomeAreas() {
   )
 }
 
-/** Kartu anak perusahaan yang saling menumpuk saat digulir. */
-export function HomeWorks() {
-  return (
-    <div className="works__list">
-      {SUBSIDIARIES.map((s, i) => (
-        <article key={s.slug} className="work" style={{ ["--i" as string]: i }}>
-          <div className="work__media">
-            {s.photo ? (
-              <img src={s.photo} alt="" loading="lazy" style={{ objectPosition: s.photoFocus || "50% 50%" }} />
-            ) : (
-              <span className="work__mono" aria-hidden="true">{initials(s.name)}</span>
-            )}
-          </div>
-          <div className="work__body">
-            <p className="mono-label work__meta">
-              <span>
-                {pad(i + 1)} / {pad(SUBSIDIARIES.length)}
-              </span>
-              <span>{sectorOf(s)?.label}</span>
-            </p>
-            <h3 className="display">{s.name}</h3>
-            <p className="work__summary">{s.summary}</p>
-            <ul className="pills">
-              {s.focus.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-            <a className="btn btn--dark btn--sm" href={subsidiaryUrl(s)}>
-              Lihat profil <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </article>
-      ))}
-    </div>
-  )
+/** Carousel melengkung berisi anak perusahaan. */
+export function HomeArc() {
+  const items: ArcItem[] = SUBSIDIARIES.map((s, i) => ({
+    title: s.name,
+    meta: pad(i + 1),
+    href: subsidiaryUrl(s),
+    image: s.photo,
+    focus: s.photoFocus,
+    caption: s.summary,
+    tag: sectorOf(s)?.label,
+  }))
+  return <ArcCarousel items={items} label="Anak perusahaan 3DY Group" cursorLabel="Lihat" dragLabel="Geser" />
 }
 
 /** Nilai perusahaan sebagai baris bernomor. */
@@ -154,5 +133,21 @@ export function FooterAreas() {
         </li>
       ))}
     </ul>
+  )
+}
+
+/** Judul hero "3DY GROUP" dengan efek tinta cair yang bisa ditarik kursor. */
+export function HeroLiquid() {
+  return (
+    <LiquidText
+      text="3DY GROUP"
+      tone="dark"
+      fontSize={230}
+      fontWeight={800}
+      fontFamily='"Archivo", "Arial Black", sans-serif'
+      color="#f4f2ec"
+      accentColor="#e8622c"
+      ariaLabel="3DY Group"
+    />
   )
 }

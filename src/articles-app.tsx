@@ -2,8 +2,9 @@ import * as React from "react"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { ARTICLES, formatDate, type Article, type Block } from "@/data/articles"
 import { SECTORS, SUBSIDIARIES, sectorUrl } from "@/data/subsidiaries"
+import { url } from "@/lib/url"
 
-const articleUrl = (a: Article) => `/artikel.html?slug=${a.slug}`
+const articleUrl = (a: Article) => url(`artikel.html?slug=${a.slug}`)
 
 function Meta({ a }: { a: Article }) {
   return (
@@ -76,7 +77,7 @@ function ArticleDetail({ a }: { a: Article }) {
 
   return (
     <article className="article wrap">
-      <a className="back-link" href="/artikel.html">
+      <a className="back-link" href={url("artikel.html")}>
         <ArrowLeft size={16} aria-hidden="true" /> Berita dan artikel
       </a>
       <header className="article__head">
@@ -96,10 +97,10 @@ function ArticleDetail({ a }: { a: Article }) {
           </p>
         </div>
         <div className="hero__cta">
-          <a className="btn btn--accent" href={sector && hasCompanies ? sectorUrl(sector.id) : "/anak-perusahaan.html"}>
+          <a className="btn btn--accent" href={sector && hasCompanies ? sectorUrl(sector.id) : url("anak-perusahaan.html")}>
             Lihat anak perusahaan
           </a>
-          <a className="btn btn--ghost-light" href="/kontak.html">Hubungi kami</a>
+          <a className="btn btn--ghost-light" href={url("kontak.html")}>Hubungi kami</a>
         </div>
       </aside>
 

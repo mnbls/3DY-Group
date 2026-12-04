@@ -24,10 +24,30 @@ function htmlPartials(): Plugin {
   }
 }
 
+/**
+ * Tautan internal (<a href="/...">) diawali folder dasar situs, mis. "/3DY-Group/" di GitHub Pages.
+ * Berjalan setelah Vite memproses HTML; di lokal (base "/") tidak mengubah apa pun.
+ */
+function htmlBaseLinks(): Plugin {
+  let base = "/"
+  return {
+    name: "html-base-links",
+    configResolved(config) {
+      base = config.base
+    },
+    transformIndexHtml: {
+      order: "post",
+      handler: (html) => (base === "/" ? html : html.replace(/(<a\b[^>]*\bhref=")\/(?!\/)/g, `$1${base}`)),
+    },
+  }
+}
+
 const pages = ["index", "tentang", "anak-perusahaan", "artikel", "kontak"]
 
 export default defineConfig({
-  plugins: [htmlPartials(), react(), tailwindcss()],
+  // Di GitHub Pages situs ada di subfolder, mis. BASE_PATH=/3DY-Group/. Lokal cukup "/".
+  base: process.env.BASE_PATH ?? "/",
+  plugins: [htmlPartials(), htmlBaseLinks(), react(), tailwindcss()],
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },
   },

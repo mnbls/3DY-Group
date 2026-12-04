@@ -3,6 +3,7 @@ import ArcCarousel, { type ArcItem } from "@/components/ui/arc-carousel"
 import LiquidText from "@/components/ui/liquid-text"
 import { COMPANY, type Stat } from "@/data/company"
 import { SUBSIDIARIES, activeSectors, initials, sectorOf, sectorUrl, subsidiaryUrl } from "@/data/subsidiaries"
+import { url } from "@/lib/url"
 
 const pad = (n: number) => String(n).padStart(2, "0")
 
@@ -21,7 +22,7 @@ export function HomeStatement() {
           {after}
         </p>
         <p className="statement__body">{COMPANY.profile[1] ?? COMPANY.profile[0]}</p>
-        <a className="link-arrow" href="/tentang.html">Selengkapnya tentang kami</a>
+        <a className="link-arrow" href={url("tentang.html")}>Selengkapnya tentang kami</a>
       </div>
       <figure className="figure">
         <img src={STATEMENT_PHOTO} alt="" loading="lazy" width="900" height="1100" />

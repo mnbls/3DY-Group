@@ -1,6 +1,7 @@
 import { COMPANY } from "@/data/company"
 import { SUBSIDIARIES, activeSectors } from "@/data/subsidiaries"
 import { GroupStructure } from "./group-sections"
+import { url } from "@/lib/url"
 
 export default function AboutApp() {
   const sectorCount = activeSectors().length
@@ -114,8 +115,8 @@ export default function AboutApp() {
       <section className="wrap cta-band" aria-labelledby="cta-title">
         <h2 id="cta-title">Kenali anak-anak perusahaan kami</h2>
         <div className="hero__cta">
-          <a className="btn btn--accent" href="/anak-perusahaan.html">Lihat anak perusahaan</a>
-          <a className="btn btn--ghost-light" href="/kontak.html">Hubungi kami</a>
+          <a className="btn btn--accent" href={url("anak-perusahaan.html")}>Lihat anak perusahaan</a>
+          <a className="btn btn--ghost-light" href={url("kontak.html")}>Hubungi kami</a>
         </div>
       </section>
     </>

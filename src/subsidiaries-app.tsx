@@ -9,6 +9,7 @@ import {
   subsidiaryUrl,
   type Subsidiary,
 } from "@/data/subsidiaries"
+import { url } from "@/lib/url"
 
 function Photo({ s, className }: { s: Subsidiary; className: string }) {
   const [failed, setFailed] = React.useState(false)
@@ -107,7 +108,7 @@ function SubsidiaryProfile({ s }: { s: Subsidiary }) {
 
   return (
     <div className="wrap">
-      <a className="back-link" href="/anak-perusahaan.html">
+      <a className="back-link" href={url("anak-perusahaan.html")}>
         <ArrowLeft size={16} aria-hidden="true" /> Semua anak perusahaan
       </a>
 

@@ -11,6 +11,8 @@
 // - Nama lengkap TPS dan WANI belum diketahui.
 // - `slug`: dipakai di alamat profil (anak-perusahaan.html?slug=...), huruf kecil dan tanda hubung.
 
+import { url } from "@/lib/url"
+
 const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&h=1125&q=80`
 
 export type Sector = {
@@ -50,7 +52,7 @@ export type Subsidiary = {
 const PLACEHOLDER_SUMMARY = "Anak perusahaan 3DY Group. Deskripsi singkat akan ditambahkan."
 const PLACEHOLDER_ABOUT = ["Profil perusahaan akan ditambahkan. Ganti paragraf ini dengan profil asli: kapan berdiri, keahlian utama, dan klien yang dilayani."]
 
-export const SUBSIDIARIES: Subsidiary[] = [
+const RAW_SUBSIDIARIES: Subsidiary[] = [
   {
     slug: "nti-nusantara-tridaya-inovasi",
     name: "PT NTI Nusantara Tridaya Inovasi",
@@ -89,8 +91,13 @@ export const SUBSIDIARIES: Subsidiary[] = [
   },
 ]
 
-export const subsidiaryUrl = (s: Subsidiary) => `/anak-perusahaan.html?slug=${s.slug}`
-export const sectorUrl = (id: string) => `/anak-perusahaan.html?bidang=${id}`
+/** Foto lokal (diawali "/") disesuaikan dengan folder dasar situs. */
+export const SUBSIDIARIES: Subsidiary[] = RAW_SUBSIDIARIES.map((s) =>
+  s.photo && s.photo.startsWith("/") ? { ...s, photo: url(s.photo) } : s,
+)
+
+export const subsidiaryUrl = (s: Subsidiary) => url(`anak-perusahaan.html?slug=${s.slug}`)
+export const sectorUrl = (id: string) => url(`anak-perusahaan.html?bidang=${id}`)
 export const sectorOf = (s: Subsidiary) => SECTORS.find((x) => x.id === s.sector)
 
 /** Bidang yang benar-benar punya anak perusahaan, urut sesuai SECTORS. */

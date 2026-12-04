@@ -12,7 +12,8 @@ if (nav) {
 
 // Tandai link navigasi halaman aktif
 document.querySelectorAll<HTMLAnchorElement>(".nav__links a, .mobile-menu a").forEach((a) => {
-  if (a.pathname === location.pathname && a.pathname !== "/" && !a.hash) a.setAttribute("aria-current", "page")
+  const here = location.pathname.replace(/\/index\.html$/, "/")
+  if (a.pathname === here && !a.hash) a.setAttribute("aria-current", "page")
 })
 
 // Mobile menu

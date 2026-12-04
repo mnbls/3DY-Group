@@ -89,7 +89,7 @@ export default function ArcCarousel({
     if (!root) return
     const measure = () => {
       const cw = root.clientWidth
-      const w = cw < 640 ? Math.round(cw * 0.74) : Math.round(Math.min(440, Math.max(280, cw * 0.3)))
+      const w = cw < 640 ? Math.round(cw * 0.66) : Math.round(Math.min(340, Math.max(240, cw * 0.22)))
       setDims((d) => (d.cw === cw && d.w === w ? d : { cw, w }))
     }
     measure()

@@ -1,0 +1,23 @@
+/* Token desain 3DY Group: warna, ukuran, dan jenis huruf.
+   Acuan: hitam pekat, teks putih tulang, satu aksen oranye bakar. Ubah warna/ukuran dasar hanya di sini. */
+
+:root {
+  --bg: #0b0b0c;
+  --bg-2: #111113;
+  --surface: #161618;
+  --surface-2: #1d1d20;
+  --line: rgba(218, 216, 210, 0.12);
+  --line-2: rgba(218, 216, 210, 0.24);
+  --text: #dad8d2;
+  --text-strong: #f4f2ec;
+  --muted: #9a988f;
+  --accent: #e8622c;
+  --accent-ink: #0b0b0c;
+  --brown: #9e7f6f;
+  --radius: 16px;
+  --wrap: 1280px;
+  --nav-h: 72px;
+  --display: "Archivo", "Arial Black", system-ui, sans-serif;
+  --sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}

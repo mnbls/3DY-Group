@@ -1,4 +1,5 @@
-import { SUBSIDIARIES, activeSectors, sectorUrl, subsidiaryUrl } from "@/data/subsidiaries"
+import { SUBSIDIARIES, activeSectors } from "@/data/subsidiaries"
+import { routes } from "@/lib/routes"
 
 /** Bagan struktur grup: holding → bidang usaha → anak perusahaan. */
 export function GroupStructure() {
@@ -12,11 +13,11 @@ export function GroupStructure() {
       <div className="org__branches" style={{ ["--n" as string]: sectors.length }}>
         {sectors.map((sec) => (
           <div key={sec.id} className="org__sector">
-            <a className="org__sector-name" href={sectorUrl(sec.id)}>{sec.label}</a>
+            <a className="org__sector-name" href={routes.sector(sec.id)}>{sec.label}</a>
             <ul>
               {SUBSIDIARIES.filter((s) => s.sector === sec.id).map((s) => (
                 <li key={s.slug}>
-                  <a href={subsidiaryUrl(s)}>{s.name}</a>
+                  <a href={routes.subsidiary(s.slug)}>{s.name}</a>
                 </li>
               ))}
             </ul>

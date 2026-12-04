@@ -96,8 +96,6 @@ export const SUBSIDIARIES: Subsidiary[] = RAW_SUBSIDIARIES.map((s) =>
   s.photo && s.photo.startsWith("/") ? { ...s, photo: url(s.photo) } : s,
 )
 
-export const subsidiaryUrl = (s: Subsidiary) => url(`anak-perusahaan.html?slug=${s.slug}`)
-export const sectorUrl = (id: string) => url(`anak-perusahaan.html?bidang=${id}`)
 export const sectorOf = (s: Subsidiary) => SECTORS.find((x) => x.id === s.sector)
 
 /** Bidang yang benar-benar punya anak perusahaan, urut sesuai SECTORS. */

@@ -1,0 +1,12 @@
+/* Titik masuk CSS. Urutan penting: token dan dasar dulu, lalu kerangka, komponen, dan gaya per halaman. */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./components.css";
+@import "./home.css";
+@import "./arc.css";
+@import "./about.css";
+@import "./subsidiaries.css";
+@import "./articles.css";
+@import "./contact.css";

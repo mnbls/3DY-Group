@@ -13,7 +13,7 @@
 
 import { url } from "@/lib/url"
 
-const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&h=1125&q=80`
+const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&h=900&q=80`
 
 export type Sector = {
   id: string

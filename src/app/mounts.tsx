@@ -6,6 +6,7 @@ import ArticlesPage from "@/features/articles/articles-page"
 import { LatestArticles } from "@/features/articles/latest-articles"
 import { HomeAreas } from "@/features/home/areas"
 import { BrandMarquee } from "@/features/home/brand-marquee"
+import { CtaPendulum } from "@/features/home/cta-pendulum"
 import { FeaturedSubsidiary } from "@/features/home/featured-subsidiary"
 import { HeroLiquid } from "@/features/home/hero-liquid"
 import { HomeQuote } from "@/features/home/quote"
@@ -33,6 +34,7 @@ const MOUNTS: [id: string, node: ReactNode][] = [
   ["home-values", <HomeValues />],
   ["home-quote", <HomeQuote />],
   ["artikel-terbaru", <LatestArticles />],
+  ["home-cta", <CtaPendulum />],
   // Halaman dalam
   ["tentang-root", <AboutPage />],
   ["anak-perusahaan-root", <SubsidiariesPage />],

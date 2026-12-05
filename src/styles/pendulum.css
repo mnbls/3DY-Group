@@ -1,0 +1,46 @@
+/* Ajakan bekerja sama di beranda: tali berayun sebagai tepi penghapus antara wajah gelap dan terang.
+   Komponen: src/components/ui/pendulum-wipe-hero.tsx. Pemasangan: src/features/home/cta-pendulum.tsx. */
+
+.cta-pendulum { border-top: 1px solid var(--line); background: var(--bg); }
+/* Cadangan tanpa JavaScript: tinggi dijaga agar halaman tak melompat saat komponen terpasang. */
+.cta-pendulum__mount { min-height: clamp(560px, 86svh, 800px); display: grid; }
+.cta-pendulum__mount > .cta-big { border-top: 0; align-self: center; width: 100%; }
+
+.pwh-root { position: relative; width: 100%; overflow: hidden; container-type: size; isolation: isolate; --pwh-g: clamp(16px, 3.4cqw, 48px); font-family: var(--sans); -webkit-font-smoothing: antialiased; background: var(--pwh-ink); color: var(--pwh-bone); }
+.pwh-face { position: absolute; inset: 0; overflow: hidden; }
+.pwh-face--ink { background: var(--pwh-ink); color: var(--pwh-bone); }
+.pwh-face--bone { background: var(--pwh-bone); color: var(--pwh-ink); }
+.pwh-wash { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 80% at 50% -12%, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 62%), radial-gradient(90% 60% at 50% 115%, rgba(0, 0, 0, .14), rgba(0, 0, 0, 0) 70%); }
+
+.pwh-head { position: absolute; left: var(--pwh-g); right: var(--pwh-g); top: 42%; transform: translateY(-50%); margin: 0; text-align: center; white-space: pre-line; font-family: var(--pwh-display); font-weight: 900; font-stretch: var(--pwh-stretch); line-height: .9; letter-spacing: -.01em; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.pwh-line { display: block; }
+
+.pwh-foot { position: absolute; left: var(--pwh-g); right: var(--pwh-g); bottom: var(--pwh-g); display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.pwh-tagline { margin: 0; font-size: 15px; line-height: 1.5; text-align: center; opacity: .8; max-width: 34em; }
+.pwh-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; }
+.pwh-cta { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 26px; border-radius: 999px; font: 600 15px/1 var(--sans); text-decoration: none; white-space: nowrap; background: var(--pwh-accent); color: var(--pwh-ink); transition: transform .25s cubic-bezier(.2, .9, .25, 1), background .2s ease; }
+.pwh-cta:hover { transform: translateY(-2px); background: #f07a49; }
+.pwh-cta svg { width: 16px; height: 16px; transition: transform .25s; }
+.pwh-cta:hover svg { transform: translateX(3px); }
+.pwh-sub { color: inherit; font: 600 14px/1 var(--sans); text-decoration: none; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size .3s; }
+.pwh-sub:hover, .pwh-sub:focus-visible { background-size: 0 1px; }
+
+.pwh-shade { position: absolute; left: 0; top: 0; width: 72px; transform-origin: 0 0; pointer-events: none; background: linear-gradient(to left, rgba(0, 0, 0, .22), rgba(0, 0, 0, .06) 40%, rgba(0, 0, 0, 0)); }
+.pwh-rope { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: visible; }
+.pwh-charmbox { position: absolute; left: 0; top: 0; z-index: 5; filter: drop-shadow(9px 14px 9px rgba(0, 0, 0, .34)) drop-shadow(2px 3px 2px rgba(0, 0, 0, .24)); }
+.pwh-charm { position: relative; display: block; padding: 0; margin: 0; border: 0; background: transparent; cursor: grab; touch-action: none; transform-origin: 50% 1%; -webkit-tap-highlight-color: transparent; }
+.pwh-charm:active { cursor: grabbing; }
+.pwh-charm img { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+.pwh-root a:focus-visible, .pwh-root button:focus-visible { outline: 2px solid var(--pwh-accent); outline-offset: 3px; }
+.pwh-face--bone a:focus-visible { outline-color: var(--pwh-ink); }
+
+.pwh-in { animation: pwh-rise .9s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes pwh-rise { from { opacity: 0; transform: translateY(38%); } to { opacity: 1; transform: none; } }
+.pwh-fade { animation: pwh-fade .8s ease both; }
+@keyframes pwh-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@container (max-width: 520px) { .pwh-tagline { font-size: 14px; } .pwh-cta { height: 46px; padding: 0 22px; } }
+@media (prefers-reduced-motion: reduce) {
+  .pwh-in, .pwh-fade { animation: none; }
+  .pwh-cta, .pwh-cta svg, .pwh-sub { transition: none; }
+}

@@ -119,12 +119,17 @@
   </section>
 
   <!-- AJAKAN -->
-  <section class="cta-big" aria-labelledby="ajak-title">
-    <div class="wrap">
-      <h2 id="ajak-title" class="display">Ingin bekerja sama dengan 3DY Group?</h2>
-      <div class="hero__cta">
-        <a class="btn" href="/kontak.html">Hubungi kami <span aria-hidden="true">↗</span></a>
-        <a class="btn btn--dark" href="/tentang.html#struktur">Lihat struktur grup <span aria-hidden="true">→</span></a>
+  <!-- Label berayun (React: src/features/home/cta-pendulum.tsx). Isi #home-cta tampil bila JavaScript mati. -->
+  <section class="cta-pendulum" aria-label="Ajakan bekerja sama">
+    <div id="home-cta" class="cta-pendulum__mount">
+      <div class="cta-big">
+        <div class="wrap">
+          <h2 class="display">Ingin bekerja sama dengan 3DY Group?</h2>
+          <div class="hero__cta">
+            <a class="btn" href="/kontak.html">Hubungi kami <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--dark" href="/tentang.html#struktur">Lihat struktur grup <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>

@@ -8,7 +8,7 @@ export function HeroLiquid() {
       tone="dark"
       fontSize={230}
       fontWeight={800}
-      fontFamily='"Archivo", "Arial Black", sans-serif'
+      fontFamily='"Archivo Variable", "Archivo", "Arial Black", sans-serif'
       color="#f4f2ec"
       accentColor="#e8622c"
       ariaLabel="3DY Group"

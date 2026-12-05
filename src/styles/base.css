@@ -17,7 +17,9 @@ a { color: inherit; }
 h1, h2, h3 { color: var(--text-strong); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 .5em; font-weight: 700; }
 h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
 h3 { font-size: 1.25rem; }
-p { margin: 0 0 1em; text-wrap: pretty; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 1em; }
+h1, h2, h3 { text-wrap: balance; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -41,7 +43,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   line-height: 0.98;
   color: var(--text-strong);
 }
-.mono-label { font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.1rem; }
+.mono-label { font-family: var(--mono); font-size: .78rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.1rem; }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 52ch; }
 .link-arrow { display: inline-block; font-weight: 600; color: var(--text-strong); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 2px; }
 .link-arrow::after { content: " →"; color: var(--accent); }
@@ -50,6 +52,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-in { opacity: 1; transform: none; }
 .no-js .reveal { opacity: 1; transform: none; }
+/* Tanpa JavaScript, bagian yang isinya seluruhnya dari React disembunyikan (visi tersedia di Tentang Kami). */
+.no-js .pull { display: none; }
 
 @media (max-width: 720px) {
   body { font-size: 16px; }

@@ -10,17 +10,17 @@ export function HomeStatement() {
   return (
     <div className="statement__grid">
       <div>
-        <p className="statement__lead">
+        <h2 className="statement__lead">
           {before}
           <em>{highlight}</em>
           {after}
-        </p>
+        </h2>
         <p className="statement__body">{COMPANY.profile[1] ?? COMPANY.profile[0]}</p>
         <a className="link-arrow" href={routes.about}>Selengkapnya tentang kami</a>
       </div>
       <figure className="figure">
         <img src={STATEMENT_PHOTO} alt="" loading="lazy" width="900" height="675" />
-        <figcaption className="mono-label">
+        <figcaption className="mono-label" aria-hidden="true">
           <span>Fig. 01</span>
           <span>001</span>
         </figcaption>

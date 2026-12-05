@@ -13,7 +13,7 @@ import {
   useSyncExternalStore,
   type CSSProperties,
 } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/utils";
 import {
   defaultMaxDpr,
@@ -702,7 +702,7 @@ export function LiquidText({
   className,
 }: LiquidTextProps) {
   const resolvedTone = useBjorkTone(tone);
-  const reducedMotion = useReducedMotion() ?? false;
+  const reducedMotion = useReducedMotion();
   const supported = useSyncExternalStore(
     subscribeNoop,
     getWebGL2Support,
@@ -1116,8 +1116,9 @@ export function LiquidText({
       {showFallback ? (
         <span
           aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center whitespace-nowrap leading-none"
+          className="block w-full whitespace-nowrap text-center"
           style={{
+            lineHeight: 1.6,
             color: color ?? palette.text,
             fontSize: layout ? layout.fontSize : "clamp(48px, 14vw, 160px)",
             letterSpacing: "-0.025em",

@@ -11,9 +11,9 @@ export const COMPANY = {
   name: "3DY Group",
   /** Kalimat besar di beranda; `highlight` tampil miring dan beraksen oranye. */
   intro: {
-    before: "3DY Group menaungi perusahaan-perusahaan yang ",
-    highlight: "menyediakan peralatan kantor",
-    after: " untuk mendukung bisnis perusahaan.",
+    before: "Setiap anak perusahaan fokus di bidangnya, dengan ",
+    highlight: "satu standar kualitas",
+    after: " yang dijaga oleh grup.",
   },
   /** Angka tambahan di beranda, tampil setelah jumlah anak perusahaan dan bidang usaha. */
   extraStats: [] as Stat[],

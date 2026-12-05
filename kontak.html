@@ -22,38 +22,43 @@
         <h2>Kantor pusat</h2>
         <!-- TODO: ganti dengan data kontak resmi 3DY Group -->
         <dl class="contact__info">
-          <div><dt>Alamat</dt><dd>Alamat kantor pusat 3DY Group</dd></div>
-          <div><dt>Email</dt><dd>email@perusahaan.com</dd></div>
-          <div><dt>Telepon</dt><dd>+62 xxx xxxx xxxx</dd></div>
-          <div><dt>Jam kerja</dt><dd>Hari dan jam kerja kantor</dd></div>
+          <div><dt>Alamat</dt><dd>Alamat kantor pusat 3DY Group <span class="todo-mark">belum diisi</span></dd></div>
+          <div><dt>Email</dt><dd>email@perusahaan.com <span class="todo-mark">belum diisi</span></dd></div>
+          <div><dt>Telepon</dt><dd>+62 xxx xxxx xxxx <span class="todo-mark">belum diisi</span></dd></div>
+          <div><dt>Jam kerja</dt><dd>Hari dan jam kerja kantor <span class="todo-mark">belum diisi</span></dd></div>
         </dl>
       </div>
+      <noscript><p class="form__notice">Formulir memerlukan JavaScript. Silakan hubungi kami lewat email atau telepon kantor pusat.</p></noscript>
       <form class="form" id="contact-form" novalidate>
+        <p class="form__notice field--full" id="form-notice" hidden>Formulir ini belum aktif. Sementara itu, silakan hubungi kami lewat email atau telepon kantor pusat.</p>
         <div class="field">
-          <label for="f-name">Nama</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required>
+          <label for="f-name">Nama <span class="field__req">(wajib)</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+          <p class="field__error" id="f-name-err"></p>
         </div>
         <div class="field">
           <label for="f-company">Instansi atau perusahaan</label>
           <input id="f-company" name="company" type="text" autocomplete="organization">
         </div>
         <div class="field">
-          <label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <label for="f-email">Email <span class="field__req">(wajib)</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+          <p class="field__error" id="f-email-err"></p>
         </div>
         <div class="field">
           <label for="f-topic">Keperluan</label>
           <select id="f-topic" name="topic">
-            <option>Informasi umum</option>
-            <option>Kerja sama dan kemitraan</option>
-            <option>Pertanyaan untuk anak perusahaan</option>
-            <option>Karier</option>
-            <option>Media dan publikasi</option>
+            <option value="umum">Informasi umum</option>
+            <option value="kerja-sama">Kerja sama dan kemitraan</option>
+            <option value="anak">Pertanyaan untuk anak perusahaan</option>
+            <option value="karier">Karier</option>
+            <option value="media">Media dan publikasi</option>
           </select>
         </div>
         <div class="field field--full">
-          <label for="f-msg">Pesan</label>
-          <textarea id="f-msg" name="message" rows="5" required placeholder="Bila pesan ditujukan ke anak perusahaan tertentu, sebutkan namanya."></textarea>
+          <label for="f-msg">Pesan <span class="field__req">(wajib)</span></label>
+          <textarea id="f-msg" name="message" rows="5" required aria-describedby="f-msg-err" placeholder="Bila pesan ditujukan ke anak perusahaan tertentu, sebutkan namanya."></textarea>
+          <p class="field__error" id="f-msg-err"></p>
         </div>
         <button type="submit" class="btn btn--accent field--full">Kirim pesan</button>
         <p class="form__status field--full" role="status" aria-live="polite"></p>

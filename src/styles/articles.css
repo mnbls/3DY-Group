@@ -10,18 +10,18 @@
 .article-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .article-card p:not(.article-meta) { color: var(--muted); font-size: .95rem; }
 .article-card__more { margin-top: auto; display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; font-weight: 600; color: var(--text-strong); }
-.article-meta { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font: 500 .72rem/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .9rem; }
+.article-meta { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font: 500 .78rem/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .9rem; }
 .article-meta span:first-child { color: var(--accent); }
 .article { max-width: 780px; padding-bottom: clamp(3.5rem, 7vw, 5rem); }
 .article__head { margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
 .article__head h1 { font-size: clamp(1.9rem, 4.4vw, 3.2rem); line-height: 1.04; }
 .article__head .lead { max-width: none; margin: 0; }
-.article__body { font-size: 1.1rem; line-height: 1.8; }
+.article__body { font-size: 1.1rem; line-height: 1.8; max-width: 68ch; }
 .article__body h2 { font-size: 1.5rem; margin: 2.4rem 0 .7rem; }
 .article__body ul { padding-left: 1.25rem; margin: 0 0 1.25em; display: grid; gap: .4rem; list-style: disc; }
 .article__body li::marker { color: var(--accent); }
 .article-note { margin: 1.75rem 0; padding: 1.25rem 1.4rem; background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; font-size: 1rem; }
-.article-note::before { content: "Catatan"; display: block; font: 500 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
+.article-note::before { content: "Catatan"; display: block; font: 500 .78rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
 .article-cta { margin: 3rem 0; padding: 2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .article-cta h2 { font-size: 1.5rem; }
 .article-cta p { color: var(--muted); }

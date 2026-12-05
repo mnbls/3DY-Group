@@ -10,7 +10,7 @@ export function HomeAreas() {
       {activeSectors().map((sec, i) => (
         <li key={sec.id}>
           <a className="area" href={routes.sector(sec.id)}>
-            <span className="area__n mono-label">{pad(i + 1)}</span>
+            <span className="area__n mono-label" aria-hidden="true">{pad(i + 1)}</span>
             <span className="area__body">
               <span className="area__title">{sec.label}</span>
               <span className="area__desc">{sec.description}</span>

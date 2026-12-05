@@ -60,6 +60,7 @@ export default function ArcCarousel({
 }: ArcCarouselProps) {
   const rootRef = React.useRef<HTMLDivElement>(null)
   const cursorRef = React.useRef<HTMLSpanElement>(null)
+  const countRef = React.useRef<HTMLSpanElement>(null)
   const itemRefs = React.useRef<(HTMLAnchorElement | null)[]>([])
   const imgRefs = React.useRef<(HTMLImageElement | null)[]>([])
   const [dims, setDims] = React.useState({ cw: 0, w: 0 })
@@ -113,6 +114,14 @@ export default function ArcCarousel({
     const stepPx = w + GAP
     const span = stepPx * total
     const speed = Math.min(Math.abs(st.vel) / 36, 1)
+    // Penanda posisi "02 / 04": panel yang paling dekat ke tengah. Ditulis langsung ke DOM
+    // supaya tidak memicu render ulang di setiap frame.
+    const count = countRef.current
+    if (count && n) {
+      const current = mod(Math.round((st.pos + cw / 2 - w / 2) / stepPx), n) + 1
+      const text = `${String(current).padStart(2, "0")} / ${String(n).padStart(2, "0")}`
+      if (count.textContent !== text) count.textContent = text
+    }
     for (let j = 0; j < total; j++) {
       const el = itemRefs.current[j]
       if (!el) continue
@@ -131,7 +140,7 @@ export default function ArcCarousel({
       const img = imgRefs.current[j]
       if (img) img.style.transform = `translate3d(${-t * 22}px,0,0)`
     }
-  }, [dims, total, curve, reduced])
+  }, [dims, total, curve, reduced, n])
 
   const tick = React.useCallback(() => {
     const st = s.current
@@ -243,6 +252,11 @@ export default function ArcCarousel({
     if (!root || !cur) return
     const r = root.getBoundingClientRect()
     cur.style.transform = `translate3d(${e.clientX - r.left}px,${e.clientY - r.top}px,0)`
+    // Di atas tombol panah, lingkaran disembunyikan supaya tombolnya tidak tertutup.
+    if ((e.target as HTMLElement).closest("button")) {
+      root.classList.remove("has-cursor")
+      return
+    }
     const onItem = (e.target as HTMLElement).closest("a")
     cur.textContent = onItem ? cursorLabel : dragLabel
     root.classList.add("has-cursor")
@@ -292,6 +306,7 @@ export default function ArcCarousel({
                   style={{ width: dims.w }}
                   draggable={false}
                   inert={!original}
+                  aria-label={item.title}
                   onFocus={() => focusItem(j)}
                 >
                   <span className="arc__title">
@@ -308,6 +323,10 @@ export default function ArcCarousel({
                         alt=""
                         draggable={false}
                         loading="lazy"
+                        onError={(e) => {
+                          // Foto gagal dimuat: sembunyikan, bingkai polos tetap menjaga ukuran panel.
+                          e.currentTarget.style.visibility = "hidden"
+                        }}
                         style={{ objectPosition: item.focus || "50% 50%" }}
                       />
                     ) : null}
@@ -326,6 +345,7 @@ export default function ArcCarousel({
         <button type="button" onClick={() => shift(1)} aria-label={nextLabel}>
           <ArrowRight size={20} aria-hidden="true" />
         </button>
+        <span ref={countRef} className="arc__count mono-label" aria-hidden="true" />
       </div>
       <span ref={cursorRef} className="arc__cursor" aria-hidden="true">{dragLabel}</span>
     </div>

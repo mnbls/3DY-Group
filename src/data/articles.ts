@@ -29,7 +29,7 @@ export const ARTICLES: Article[] = [
     category: "Ruang meeting",
     date: "2026-11-24",
     readMinutes: 5,
-    relatedSector: "collab",
+    // relatedSector: belum ada bidang yang cocok di SECTORS; isi setelah bidang anak perusahaan dipastikan.
     body: [
       { type: "p", text: "Banyak kantor membeli perangkat video conference berdasarkan merek atau harga, lalu kecewa karena suara bergema atau peserta di ujung meja tidak terlihat. Kuncinya ada pada ukuran ruangan. Perangkat yang sempurna untuk ruang empat orang bisa terasa kurang di ruang dua belas orang." },
       { type: "h2", text: "1. Ruang kecil (huddle room): 2 sampai 4 orang" },
@@ -45,7 +45,6 @@ export const ARTICLES: Article[] = [
       { type: "p", text: "Perangkat ruang meeting modern biasanya berjalan dalam mode khusus platform, seperti Zoom Rooms atau Microsoft Teams Rooms. Mode ini membutuhkan lisensi per ruangan, terpisah dari lisensi pengguna biasa. Pastikan lisensi sudah masuk anggaran sejak awal agar ruangan bisa langsung dipakai." },
       { type: "h2", text: "Ringkasan" },
       { type: "ul", items: ["Ruang kecil: video bar all-in-one, layar 50 sampai 55 inci.", "Ruang sedang: video bar dengan auto framing, mikrofon tambahan, layar 65 inci atau interaktif.", "Ruang besar: kamera PTZ, mikrofon plafon atau multi-titik, prosesor audio, dua layar.", "Semua ukuran: cek sertifikasi platform dan siapkan lisensi ruangan."] },
-      { type: "p", text: "Di 3DY Group, bidang kolaborasi dan video conference ditangani oleh anak perusahaan yang berpengalaman dengan perangkat Yealink, Logitech, Poly, dan Maxhub, serta lisensi Zoom." },
     ],
   },
   {
@@ -78,7 +77,7 @@ export const ARTICLES: Article[] = [
     category: "Pengadaan",
     date: "2026-11-10",
     readMinutes: 5,
-    relatedSector: "office",
+    // relatedSector: belum ada bidang yang cocok di SECTORS; isi setelah bidang anak perusahaan dipastikan.
     body: [
       { type: "p", text: "Saat menyiapkan kantor baru, proyek sementara, atau event, pertanyaan yang sama selalu muncul: lebih baik sewa atau beli? Tidak ada jawaban tunggal. Yang menentukan adalah berapa lama perangkat dipakai, seberapa cepat teknologinya berubah, dan bagaimana arus kas perusahaan Anda." },
       { type: "h2", text: "Kapan sebaiknya menyewa" },

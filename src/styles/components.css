@@ -16,12 +16,12 @@
 .btn--accent:hover { background: #f07a49; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: .75rem; }
 
-.tag { display: inline-block; font: 500 .72rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: .5rem .8rem; border-radius: 999px; border: 1px solid var(--line-2); text-decoration: none; color: var(--text); }
+.tag { display: inline-block; font: 500 .78rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: .5rem .8rem; border-radius: 999px; border: 1px solid var(--line-2); text-decoration: none; color: var(--text); }
 .tag:hover { border-color: var(--accent); color: var(--accent); }
 
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
 .chips button { display: inline-flex; align-items: center; gap: .5rem; font: 500 .88rem/1 var(--sans); padding: .65rem 1rem; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--text); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-.chips button span { font: 500 .72rem/1 var(--mono); color: var(--muted); }
+.chips button span { font: 500 .78rem/1 var(--mono); color: var(--muted); }
 .chips button:hover { border-color: var(--text-strong); }
 .chips button[aria-pressed="true"] { background: var(--text-strong); border-color: var(--text-strong); color: var(--accent-ink); }
 .chips button[aria-pressed="true"] span { color: var(--accent-ink); }

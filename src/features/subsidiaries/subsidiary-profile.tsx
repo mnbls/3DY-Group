@@ -61,6 +61,9 @@ export function SubsidiaryProfile({ s }: { s: Subsidiary }) {
         </section>
 
         <aside className="profile-aside">
+          <a className="btn btn--accent" href={routes.contactAbout(s.name)}>
+            Hubungi tentang {s.name}
+          </a>
           {s.focus.length ? (
             <section aria-labelledby="fokus-title">
               <h2 id="fokus-title">Fokus usaha</h2>

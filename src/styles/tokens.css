@@ -17,7 +17,7 @@
   --radius: 16px;
   --wrap: 1280px;
   --nav-h: 72px;
-  --display: "Archivo", "Arial Black", system-ui, sans-serif;
-  --sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Archivo Variable", "Archivo", "Arial Black", system-ui, sans-serif;
+  --sans: "Onest Variable", "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }

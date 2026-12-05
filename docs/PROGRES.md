@@ -1,6 +1,6 @@
 # Dokumen progres — situs 3DY Group
 
-**Pembaruan terakhir:** 4 Desember 2026
+**Pembaruan terakhir:** 5 Desember 2026
 **Status keseluruhan:** kerangka, desain, dan deploy **selesai**; isi situs **sebagian masih contoh** dan menunggu data asli dari 3DY Group.
 **Online:** https://mnbls.github.io/3DY-Group/ · **Repo:** https://github.com/mnbls/3DY-Group
 
@@ -14,7 +14,7 @@
 | Komponen interaktif | Selesai | hero tinta cair, carousel melengkung |
 | Deploy | Selesai | GitHub Pages, otomatis tiap push ke `main` |
 | Perapian struktur file dan dokumentasi | Selesai | lihat bagian Fase 6 |
-| **Isi situs (data asli)** | **Belum** | hanya nama 4 anak perusahaan yang pasti |
+| **Isi situs (data asli)** | **Sebagian** | profil NTI dan MGK terisi dari situs resminya; TPS, WANI, dan kontak grup belum |
 | Formulir kontak | **Belum tersambung** | menunggu endpoint (lihat BACKEND.md) |
 | Foto dan logo asli | **Belum** | masih foto stok Unsplash, belum ada logo |
 
@@ -32,7 +32,7 @@
 - [x] Berita & Artikel: daftar dan halaman baca, 3 artikel contoh yang sudah ditulis lengkap
 - [x] Halaman Kontak dengan formulir
 - [x] Pemosisian: anak perusahaan = penyedia peralatan kantor yang mendukung bisnis perusahaan (konfirmasi pemilik, 4 Des 2026); teks hero, profil, footer, dan meta diselaraskan
-- [x] Data 4 anak perusahaan asli (nama): PT NTI Nusantara Tridaya Inovasi, PT MGK Mega Garda Kencana, PT TPS, PT WANI
+- [x] Data 4 anak perusahaan asli (nama): PT Nusantara Tridaya Inovasi (NTI), PT Mega Gada Kencana (MGK), PT TPS, PT WANI
 
 ### Fase 3 — Desain
 - [x] Peninjauan desain (critique) terhadap beranda versi awal: skor 16/24, tiga isu P1
@@ -63,15 +63,29 @@
 - [x] README dan folder `docs/`
 - [x] **Perubahan perilaku:** formulir kontak yang belum tersambung kini menyatakan "belum aktif" (sebelumnya pura-pura berhasil)
 
+### Fase 7: Critique dan perbaikan (5 Des 2026)
+- [x] Evaluasi: `/impeccable critique` beranda, audit semua halaman (a11y, 375/800/1280px, performa, tanpa JS/WebGL), `/taste-skill` sebagai pemeriksa kedua
+- [x] **Skor:** heuristik Nielsen 24/40 → **28/40**; skala 6 dimensi 16/24 → **17/24** (peninjau terpisah, sumber kode)
+- [x] Ketahanan: judul cadangan tanpa WebGL tidak lagi menimpa teks; ruang judul hero dipesan (tanpa lompatan tata letak); `<noscript>` di semua halaman; halaman **404**
+- [x] Formulir: pemberitahuan "belum aktif" sejak awal, tanda "(wajib)", galat per kolom, `?topik=` dan `?perusahaan=` mengisi otomatis, data kontak bertanda "belum diisi"
+- [x] Beranda: hero dan pengantar tidak lagi mengulang kalimat yang sama, carousel dipindah ke atas, pita angka tersembunyi sampai ada 3 angka, penanda posisi carousel "01 / 04"
+- [x] Tautan Karier di footer, tombol "Hubungi tentang PT …" di profil anak perusahaan
+- [x] Tipografi dan sentuhan: label mono minimal .78rem, judul seimbang, isi artikel 68ch, target sentuh footer
+- [x] Performa: `framer-motion` dihapus, kanvas hero dimuat terpisah (bundel utama 304 → 262 kB), **font di-host sendiri** (`@fontsource`, tanpa Google Fonts)
+- [x] Aksesibilitas: menu HP jadi landmark `nav` dan bisa ditutup Esc, nama tautan carousel dipersingkat, hasil filter dibacakan ringkas
+- [x] SEO: `og-image.png`, canonical, `og:url`, `sitemap.xml`, `robots.txt` (aktif bila `SITE_URL` diisi; sudah diisi di `pages.yml`)
+- [x] Profil **NTI** (ptnti.com) dan **MGK** (megagada.co.id) diisi dari situs resminya; nama MGK dibetulkan dari "Mega Garda" ke **Mega Gada**, slug jadi `mega-gada-kencana`
+- [x] Artikel video conference: kalimat yang menyebut video conference sebagai bidang 3DY Group dihapus (tanpa data)
+
 ## Yang belum dan butuh masukan dari 3DY Group
 
 Urut menurut dampak. Tanpa ini situs tampil publik dengan isi contoh.
 
 | # | Kebutuhan | Berkas | Keadaan sekarang |
 |---|---|---|---|
-| 1 | **Bidang/kategori usaha** tiap anak perusahaan. Secara umum semuanya penyedia peralatan kantor, tetapi kategori produk tiap perusahaan belum diketahui. NTI dan MGK **ditebak** dari nama ("Inovasi", "Garda") ke "Teknologi Informasi" dan "Keamanan"; TPS dan WANI masuk "Bidang usaha lain". Bidang di `SECTORS` mungkin perlu diganti menjadi kategori peralatan kantor | `data/subsidiaries.ts` | tebakan / kosong |
+| 1 | **Bidang/kategori usaha** tiap anak perusahaan. NTI (teknologi dan komunikasi) dan MGK (keamanan, komunikasi, jaringan) kini sesuai situsnya; keduanya sama-sama menangani perangkat IT dan rapat, jadi pembagian "Teknologi Informasi" vs "Keamanan" perlu dikonfirmasi. TPS dan WANI masih "Bidang usaha lain" | `data/subsidiaries.ts` | sebagian |
 | 2 | **Nama lengkap** PT TPS dan PT WANI (singkatan dari apa) | `data/subsidiaries.ts` | hanya singkatan |
-| 3 | **Deskripsi, profil, dan fokus usaha** tiap anak perusahaan | `data/subsidiaries.ts` | placeholder "akan ditambahkan" |
+| 3 | **Deskripsi, profil, dan fokus usaha** TPS dan WANI | `data/subsidiaries.ts` | placeholder "belum diisi" (NTI dan MGK sudah) |
 | 4 | **Foto** anak perusahaan (persegi, min. 900×900), foto hero, dan foto pengantar | `public/subsidiaries/`, `index.html`, `features/home/statement.tsx` | stok Unsplash |
 | 5 | **Kontak resmi**: alamat, email, telepon, jam kerja | `kontak.html` | placeholder |
 | 6 | **Endpoint formulir** (Formspree/API) | `.env`, `pages.yml` | belum |
@@ -101,7 +115,8 @@ Urut menurut dampak. Tanpa ini situs tampil publik dengan isi contoh.
 5. **Lisensi komponen**: carousel dan rangkaian helper LiquidText ditulis/disesuaikan di sini, tetapi `liquid-text.tsx` berasal dari kode tempelan pemilik; pastikan lisensinya sesuai untuk penggunaan komersial.
 6. **Hero tinta cair** memakai WebGL2: browser tanpa WebGL2 menampilkan teks biasa; berat di perangkat lemah (berhenti saat di luar layar).
 7. **Belum ada tes otomatis**; pemeriksaan dilakukan manual di browser dan lewat `npm run build` (type-check).
-8. **Belum ada**: `sitemap.xml`, `robots.txt`, gambar pratinjau media sosial, halaman Karier, FAQ, kebijakan privasi.
+8. **Belum ada**: halaman Karier, FAQ, kebijakan privasi. `robots.txt` baru berlaku penuh setelah situs pindah ke domain sendiri (di GitHub Pages ia berada di subfolder).
+9. **Profil NTI dan MGK** menyebut jaringan dan video conference sebagai layanan **anak perusahaan** (sesuai situs mereka); di tingkat grup kedua bidang itu tetap tidak disebut.
 
 ## Langkah berikutnya (usulan)
 
@@ -111,7 +126,7 @@ Urut menurut dampak. Tanpa ini situs tampil publik dengan isi contoh.
 4. Ganti foto stok dengan foto asli; tambahkan logo.
 5. Tambahkan halaman **Karier** (jalur pelamar kerja belum ada) dan kontak lengkap di footer.
 6. Domain sendiri (3dy-group.com) dan, bila perlu, `BASE_PATH=/` (DEPLOY.md).
-7. SEO dasar: sitemap, robots, Open Graph, dan satu halaman per artikel.
+7. SEO lanjutan: satu halaman HTML per artikel dan profil saat build.
 
 ## Riwayat commit
 
@@ -122,4 +137,5 @@ Urut menurut dampak. Tanpa ini situs tampil publik dengan isi contoh.
 | `fd5b12d` | 2026-12-04 | Perkecil carousel, tautan Beranda |
 | `d80da8a` | 2026-12-04 | Deploy GitHub Pages (base path, workflow) |
 | `272b5e9` | 2026-12-04 | Foto pengantar dan carousel diperkecil |
-| *(berikutnya)* | 2026-12-04 | Perapian struktur file dan dokumentasi (Fase 6) |
+| `08494a9` | 2026-12-04 | Perapian struktur file dan dokumentasi (Fase 6) |
+| *(belum di-commit)* | 2026-12-05 | Critique dan perbaikan, profil NTI dan MGK (Fase 7) |

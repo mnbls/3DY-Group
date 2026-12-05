@@ -22,19 +22,40 @@
       <h1 id="hero-title" class="sr-only">3DY Group</h1>
       <!-- Judul cair (React: src/components/ui/liquid-text.tsx). Teks di dalamnya tampil bila JavaScript mati. -->
       <div id="hero-liquid" class="hero__liquid" aria-hidden="true"><span class="hero__fallback display">3DY GROUP</span></div>
-      <p class="hero__lead">3DY Group menaungi anak-anak perusahaan penyedia peralatan kantor yang mendukung bisnis perusahaan, dengan satu standar kualitas.</p>
+      <p class="hero__lead">Perusahaan holding yang menaungi anak-anak perusahaan penyedia peralatan kantor untuk mendukung bisnis perusahaan.</p>
       <div class="hero__cta">
         <a class="btn" href="/anak-perusahaan.html">Kenali anak perusahaan <span aria-hidden="true">↗</span></a>
         <a class="btn btn--dark" href="/tentang.html">Tentang kami <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <a class="hero__scroll mono-label" href="#pengantar">Scroll</a>
-    <p class="hero__side mono-label" aria-hidden="true">3DY Group — Holding</p>
+    <a class="hero__scroll mono-label" href="#pengantar">Gulir</a>
+    <p class="hero__side mono-label" aria-hidden="true">3DY Group - Holding</p>
   </section>
 
   <!-- PENGANTAR + ANGKA (React: src/home-sections.tsx, data: src/data/company.ts) -->
   <section class="statement" id="pengantar" aria-label="Tentang 3DY Group">
-    <div class="wrap"><div id="home-statement"></div></div>
+    <div class="wrap"><div id="home-statement"></div>
+      <!-- Tampil hanya bila JavaScript mati. Teks diambil dari COMPANY.profile di src/data/company.ts; samakan bila profil berubah. -->
+      <noscript>
+        <h2 class="statement__lead">Tentang 3DY Group</h2>
+        <p class="statement__body">3DY Group adalah perusahaan holding yang menaungi anak-anak perusahaan penyedia peralatan kantor.</p>
+        <a class="link-arrow" href="/tentang.html">Selengkapnya tentang kami</a>
+      </noscript>
+    </div>
+  </section>
+
+  <!-- ANAK PERUSAHAAN: carousel melengkung (React: src/components/ui/arc-carousel.tsx, data: src/data/subsidiaries.ts) -->
+  <section class="section works" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="works-title" class="display">Anak perusahaan</h2>
+        <p class="lead">Perusahaan-perusahaan di bawah 3DY Group. Geser atau pilih salah satu untuk melihat profilnya.</p>
+      </div>
+    </div>
+    <div id="home-arc"></div>
+    <div class="wrap">
+      <p class="works__more"><a class="link-arrow" href="/anak-perusahaan.html">Lihat semua anak perusahaan</a></p>
+    </div>
   </section>
 
   <!-- BIDANG USAHA -->
@@ -46,19 +67,7 @@
         <p class="lead">Setiap bidang dikelola anak perusahaan yang fokus dan berpengalaman di bidangnya.</p>
       </div>
       <div id="home-areas"></div>
-    </div>
-  </section>
-
-  <!-- ANAK PERUSAHAAN: carousel melengkung (React: src/components/ui/arc-carousel.tsx, data: src/data/subsidiaries.ts) -->
-  <section class="section works" aria-labelledby="works-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="works-title" class="display">Anak perusahaan</h2>
-      </div>
-    </div>
-    <div id="home-arc"></div>
-    <div class="wrap">
-      <p class="works__more"><a class="link-arrow" href="/anak-perusahaan.html">Lihat semua anak perusahaan</a></p>
+      <noscript><p><a class="link-arrow" href="/anak-perusahaan.html">Lihat anak perusahaan per bidang usaha</a></p></noscript>
     </div>
   </section>
 
@@ -76,6 +85,7 @@
         <p class="lead">Satu pegangan yang sama untuk setiap perusahaan di dalam grup.</p>
       </div>
       <div id="home-values"></div>
+      <noscript><p><a class="link-arrow" href="/tentang.html">Baca nilai dan visi kami</a></p></noscript>
     </div>
   </section>
 

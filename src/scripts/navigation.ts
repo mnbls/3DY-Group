@@ -23,8 +23,15 @@ export function initNavigation() {
       menu.hidden = !open
     }
     toggle.addEventListener("click", () => setMenu(menu.hasAttribute("hidden")))
+    // Esc menutup menu dan mengembalikan fokus ke tombolnya.
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) {
+        setMenu(false)
+        toggle.focus()
+      }
+    })
     menu.addEventListener("click", (e) => {
-      if ((e.target as HTMLElement).tagName === "A") setMenu(false)
+      if ((e.target as HTMLElement).closest("a")) setMenu(false)
     })
   }
 }

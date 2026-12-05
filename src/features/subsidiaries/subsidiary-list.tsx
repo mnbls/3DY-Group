@@ -40,7 +40,11 @@ export function SubsidiaryList({ notFound }: { notFound: boolean }) {
       {active ? <p className="filter-note">{active.description}</p> : null}
 
       <h2 className="sr-only">Daftar anak perusahaan</h2>
-      <div className="company-grid" aria-live="polite">
+      {/* Pembaca layar cukup mendengar ringkasan hasil, bukan seluruh isi kartu. */}
+      <p className="sr-only" role="status">
+        {active ? `${shown.length} perusahaan di bidang ${active.label}` : `${shown.length} perusahaan, semua bidang`}
+      </p>
+      <div className="company-grid">
         {shown.map((s) => (
           <CompanyCard key={s.slug} s={s} />
         ))}

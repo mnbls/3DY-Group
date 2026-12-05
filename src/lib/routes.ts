@@ -15,4 +15,6 @@ export const routes = {
   articles: url("artikel.html"),
   article: (slug: string) => url(`artikel.html?slug=${slug}`),
   contact: url("kontak.html"),
+  /** Kontak dengan keperluan terpilih, mis. contactAbout("Nama PT") untuk pertanyaan ke anak perusahaan. */
+  contactAbout: (company: string) => url(`kontak.html?topik=anak&perusahaan=${encodeURIComponent(company)}`),
 }

@@ -76,6 +76,7 @@
 - [x] SEO: `og-image.png`, canonical, `og:url`, `sitemap.xml`, `robots.txt` (aktif bila `SITE_URL` diisi; sudah diisi di `pages.yml`)
 - [x] Profil **NTI** (ptnti.com) dan **MGK** (megagada.co.id) diisi dari situs resminya; nama MGK dibetulkan dari "Mega Garda" ke **Mega Gada**, slug jadi `mega-gada-kencana`
 - [x] Artikel video conference: kalimat yang menyebut video conference sebagai bidang 3DY Group dihapus (tanpa data)
+- [x] Ide dari template Muro (21st.dev): **deretan merek** yang ditangani anak perusahaan (teks, dari `brands`), **sorotan anak perusahaan** dengan tabel fakta (ditandai `featured: true`), dan **judul dua baris** ("Empat perusahaan. Satu standar kualitas.", jumlah dihitung otomatis)
 
 ## Yang belum dan butuh masukan dari 3DY Group
 

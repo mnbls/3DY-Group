@@ -32,6 +32,11 @@
     <p class="hero__side mono-label" aria-hidden="true">3DY Group - Holding</p>
   </section>
 
+  <!-- MEREK: deretan merek yang ditangani anak perusahaan (React: src/features/home/brand-marquee.tsx) -->
+  <section class="brands-band" aria-label="Merek yang ditangani anak perusahaan">
+    <div id="home-brands"></div>
+  </section>
+
   <!-- PENGANTAR + ANGKA (React: src/home-sections.tsx, data: src/data/company.ts) -->
   <section class="statement" id="pengantar" aria-label="Tentang 3DY Group">
     <div class="wrap"><div id="home-statement"></div>
@@ -58,12 +63,17 @@
     </div>
   </section>
 
+  <!-- SOROTAN: satu anak perusahaan dengan tabel fakta (React: src/features/home/featured-subsidiary.tsx) -->
+  <section class="section featured-sec" aria-labelledby="featured-title">
+    <div class="wrap"><div id="home-featured"></div></div>
+  </section>
+
   <!-- BIDANG USAHA -->
   <section class="section areas" aria-labelledby="areas-title">
     <div class="wrap">
       <div class="section-head">
         <p class="mono-label">Bidang usaha</p>
-        <h2 id="areas-title" class="display">Bidang yang kami naungi</h2>
+        <h2 id="areas-title" class="display">Bidang berbeda.<br>Satu grup.</h2>
         <p class="lead">Setiap bidang dikelola anak perusahaan yang fokus dan berpengalaman di bidangnya.</p>
       </div>
       <div id="home-areas"></div>
@@ -81,8 +91,8 @@
     <div class="wrap values__grid">
       <div class="values__head">
         <p class="mono-label">Cara kami bekerja</p>
-        <h2 id="values-title" class="display">Nilai yang kami pegang</h2>
-        <p class="lead">Satu pegangan yang sama untuk setiap perusahaan di dalam grup.</p>
+        <h2 id="values-title" class="display">Nilai yang sama.<br>Di setiap perusahaan.</h2>
+        <p class="lead">Dasar cara kerja grup dan anak-anak perusahaannya.</p>
       </div>
       <div id="home-values"></div>
       <noscript><p><a class="link-arrow" href="/tentang.html">Baca nilai dan visi kami</a></p></noscript>

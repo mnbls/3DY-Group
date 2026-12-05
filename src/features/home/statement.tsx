@@ -1,19 +1,23 @@
 import { COMPANY } from "@/data/company"
+import { SUBSIDIARIES } from "@/data/subsidiaries"
 import { routes } from "@/lib/routes"
 
 // TODO: ganti dengan foto 3DY Group. Foto sementara dari Unsplash.
 const STATEMENT_PHOTO = "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=75"
 
-/** Kalimat pengantar besar dengan frasa beraksen, paragraf pendukung, dan foto. */
+const NUMBER_WORDS = ["Nol", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas", "Dua belas"]
+
+/** Kalimat pengantar dua baris ("Empat perusahaan. Satu standar kualitas."), paragraf pendukung, dan foto. */
 export function HomeStatement() {
-  const { before, highlight, after } = COMPANY.intro
+  const { highlight } = COMPANY.intro
+  const count = NUMBER_WORDS[SUBSIDIARIES.length] ?? String(SUBSIDIARIES.length)
   return (
     <div className="statement__grid">
       <div>
         <h2 className="statement__lead">
-          {before}
+          {count} perusahaan.
+          <br />
           <em>{highlight}</em>
-          {after}
         </h2>
         <p className="statement__body">{COMPANY.profile[1] ?? COMPANY.profile[0]}</p>
         <a className="link-arrow" href={routes.about}>Selengkapnya tentang kami</a>

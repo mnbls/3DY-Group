@@ -9,11 +9,12 @@ export type Stat = { value: string; unit?: string; label: string }
 
 export const COMPANY = {
   name: "3DY Group",
-  /** Kalimat besar di beranda; `highlight` tampil miring dan beraksen oranye. */
+  /**
+   * Kalimat besar di beranda, dua baris: "<jumlah> perusahaan." lalu `highlight` (miring, oranye).
+   * Jumlah perusahaan dihitung otomatis dari src/data/subsidiaries.ts.
+   */
   intro: {
-    before: "Setiap anak perusahaan fokus di bidangnya, dengan ",
-    highlight: "satu standar kualitas",
-    after: " yang dijaga oleh grup.",
+    highlight: "Satu standar kualitas.",
   },
   /** Angka tambahan di beranda, tampil setelah jumlah anak perusahaan dan bidang usaha. */
   extraStats: [] as Stat[],

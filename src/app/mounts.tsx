@@ -5,6 +5,8 @@ import AboutPage from "@/features/about/about-page"
 import ArticlesPage from "@/features/articles/articles-page"
 import { LatestArticles } from "@/features/articles/latest-articles"
 import { HomeAreas } from "@/features/home/areas"
+import { BrandMarquee } from "@/features/home/brand-marquee"
+import { FeaturedSubsidiary } from "@/features/home/featured-subsidiary"
 import { HomeQuote } from "@/features/home/quote"
 import { HomeStatement } from "@/features/home/statement"
 import { HomeStats } from "@/features/home/stats"
@@ -26,7 +28,9 @@ const heroFallback = <span className="hero__fallback display">3DY GROUP</span>
 const MOUNTS: [id: string, node: ReactNode][] = [
   // Beranda (index.html)
   ["hero-liquid", <Suspense fallback={heroFallback}><HeroLiquid /></Suspense>],
+  ["home-brands", <BrandMarquee />],
   ["home-statement", <HomeStatement />],
+  ["home-featured", <FeaturedSubsidiary />],
   ["home-areas", <HomeAreas />],
   ["home-arc", <SubsidiariesCarousel />],
   ["home-stats", <HomeStats />],

@@ -52,6 +52,8 @@ export type Subsidiary = {
   photoFocus?: string
   website?: string
   location?: string
+  /** Disorot di beranda (bagian "Sorotan anak perusahaan"). Tandai satu perusahaan saja. */
+  featured?: boolean
 }
 
 const PLACEHOLDER_SUMMARY = "Anak perusahaan 3DY Group. Deskripsi singkat akan ditambahkan."
@@ -73,6 +75,7 @@ const RAW_SUBSIDIARIES: Subsidiary[] = [
     photo: unsplash("photo-1518770660439-4636190af475"),
     website: "https://ptnti.com/",
     location: "Jakarta Barat",
+    featured: true,
   },
   {
     slug: "mega-gada-kencana",

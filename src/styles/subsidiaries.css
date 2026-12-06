@@ -20,22 +20,23 @@
 /* Daftar anak perusahaan bergaya "text parallax" (src/components/ui/text-parallax-content.tsx).
    Foto menempel di bawah navigasi selama bagian ini digulir; judul meluncur di atasnya. */
 .tpc-list { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); margin-top: 2rem; padding-bottom: clamp(3.5rem, 7vw, 5rem); }
-.tpc__stage { position: relative; height: 150svh; }
-.tpc__image { position: sticky; top: calc(var(--nav-h) + 12px); z-index: 0; display: grid; place-items: center; height: calc(100svh - var(--nav-h) - 24px); overflow: hidden; border-radius: var(--radius); background: var(--text-strong); }
+.tpc { --tpc-w: 640px; --tpc-h: min(360px, calc((100vw - 3rem) * .5625)); }
+.tpc__stage { position: relative; height: calc(var(--tpc-h) + 55svh); }
+.tpc__image { position: sticky; top: calc(var(--nav-h) + 12px); z-index: 0; display: grid; place-items: center; width: min(100%, var(--tpc-w)); margin-inline: auto; height: var(--tpc-h); overflow: hidden; border-radius: var(--radius); background: var(--text-strong); }
 .tpc__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.25) contrast(1.05); }
 .tpc__shade { position: absolute; inset: 0; background: #0b2540; }
 .tpc__mark { position: relative; font: 800 clamp(6rem, 20vw, 14rem)/1 var(--display); font-stretch: 118%; letter-spacing: -.03em; color: rgba(255, 255, 255, .14); }
-.tpc__copy { position: absolute; left: 0; top: var(--nav-h); z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: calc(100svh - var(--nav-h)); padding-inline: 1.5rem; text-align: center; color: #fff; pointer-events: none; }
+.tpc__copy { position: absolute; left: 0; right: 0; margin-inline: auto; top: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: min(100%, var(--tpc-w)); height: var(--tpc-h); padding-inline: 1.5rem; text-align: center; color: #fff; pointer-events: none; }
 .tpc__sub { margin: 0 0 1rem; font: 500 .8rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .88); }
 .tpc__heading { max-width: 18ch; margin: 0; font: 800 clamp(2rem, 6vw, 4.5rem)/1.05 var(--display); font-stretch: 112%; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
-.tpc__body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: center; padding: clamp(1.5rem, 3vw, 2.25rem) .25rem 0; }
+.tpc__body { width: min(100%, var(--tpc-w)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: center; padding: clamp(1.5rem, 3vw, 2.25rem) .25rem 0; }
 .tpc__summary { margin: 0; max-width: 56ch; color: var(--muted); font-size: 1.15rem; }
 /* Tanpa gerak (prefers-reduced-motion): foto, judul, dan isi tampil tumpuk biasa. */
 .tpc--static .tpc__stage { height: auto; }
-.tpc--static .tpc__image { position: relative; top: auto; height: clamp(320px, 60svh, 560px); }
+.tpc--static .tpc__image { position: relative; top: auto; }
 .tpc--static .tpc__copy { top: 0; height: 100%; }
 @media (max-width: 720px) {
-  .tpc__stage { height: 140svh; }
+  .tpc__stage { height: calc(var(--tpc-h) + 45svh); }
   .tpc__body { grid-template-columns: 1fr; }
   .tpc__body .btn { justify-self: start; }
 }

@@ -52,7 +52,7 @@ export type Subsidiary = {
   photoFocus?: string
   website?: string
   location?: string
-  /** Disorot di beranda (bagian "Sorotan anak perusahaan"). Tandai satu perusahaan saja. */
+  /** Penanda perusahaan unggulan. Belum dipakai di tampilan mana pun (bagian Sorotan di beranda sudah dihapus). */
   featured?: boolean
 }
 

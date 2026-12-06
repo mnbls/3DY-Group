@@ -8,9 +8,7 @@ import { SubsidiaryContacts } from "@/features/contact/subsidiary-contacts"
 import { HomeAreas } from "@/features/home/areas"
 import { BrandMarquee } from "@/features/home/brand-marquee"
 import { CtaPendulum } from "@/features/home/cta-pendulum"
-import { FeaturedSubsidiary } from "@/features/home/featured-subsidiary"
 import { HeroLiquid } from "@/features/home/hero-liquid"
-import { HomeQuote } from "@/features/home/quote"
 import { HomeStatement } from "@/features/home/statement"
 import { HomeStats } from "@/features/home/stats"
 import { SubsidiaryDeck } from "@/features/home/subsidiary-deck"
@@ -28,12 +26,10 @@ const MOUNTS: [id: string, node: ReactNode][] = [
   ["hero-liquid", <HeroLiquid />],
   ["home-brands", <BrandMarquee />],
   ["home-statement", <HomeStatement />],
-  ["home-featured", <FeaturedSubsidiary />],
   ["home-areas", <HomeAreas />],
   ["home-subsidiaries", <SubsidiaryDeck />],
   ["home-stats", <HomeStats />],
   ["home-values", <HomeValues />],
-  ["home-quote", <HomeQuote />],
   ["artikel-terbaru", <LatestArticles />],
   ["home-cta", <CtaPendulum />],
   // Halaman dalam

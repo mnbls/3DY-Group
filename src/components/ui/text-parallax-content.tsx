@@ -79,7 +79,7 @@ function StickyImage({
 function OverlayCopy({ subheading, heading, reduce }: { subheading: string; heading: string; reduce: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] })
-  const y = useTransform(scrollYProgress, [0, 1], [220, -220])
+  const y = useTransform(scrollYProgress, [0, 1], [90, -90])
   const opacity = useTransform(scrollYProgress, [0.25, 0.5, 0.75], [0, 1, 0])
 
   return (

@@ -10,11 +10,14 @@ export type Stat = { value: string; unit?: string; label: string }
 export const COMPANY = {
   name: "3DY Group",
   /**
-   * Kalimat besar di beranda, dua baris: "<jumlah> perusahaan." lalu `highlight` (miring, oranye).
-   * Jumlah perusahaan dihitung otomatis dari src/data/subsidiaries.ts.
+   * Bagian pengantar di beranda: kalimat besar dua baris (`lead`, lalu `highlight` yang miring dan berwarna aksen)
+   * dan satu paragraf (`body`). Pesannya: banyak keahlian berbeda, satu lingkup, satu standar dan prosedur kerja.
+   * Teks ini khusus beranda; `profile` di bawah dipakai di halaman Tentang Kami.
    */
   intro: {
-    highlight: "Satu standar kualitas.",
+    lead: "Keahlian yang berbeda.",
+    highlight: "Satu lingkup yang sama.",
+    body: "Setiap anak perusahaan 3DY Group menguasai bidangnya masing-masing, dan semuanya bekerja dalam satu lingkup: menyediakan peralatan dan sarana penunjang bisnis kantor. Standar kualitas dan prosedur kerja yang sama berlaku di seluruh grup, sehingga mitra dan klien mendapat layanan yang konsisten dari anak perusahaan mana pun.",
   },
   /** Angka tambahan di beranda, tampil setelah jumlah anak perusahaan dan bidang usaha. */
   extraStats: [] as Stat[],

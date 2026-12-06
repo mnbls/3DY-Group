@@ -28,6 +28,16 @@
 .figure figcaption { display: flex; justify-content: space-between; margin: 0; padding: .8rem 1rem; background: var(--surface); }
 .figure figcaption span { margin: 0; }
 
+/* Slider dua foto (src/components/ui/reveal-compare.tsx). touch-action: pan-y membiarkan halaman tetap bisa digulir ke atas-bawah. */
+.compare { position: relative; aspect-ratio: 4 / 3; overflow: hidden; cursor: ew-resize; user-select: none; touch-action: pan-y; background: var(--surface-2); }
+.compare:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.figure .compare__img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; filter: grayscale(.35) contrast(1.05); pointer-events: none; }
+.compare__img--top { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare__line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(11, 37, 64, .12); pointer-events: none; }
+.compare__handle { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; color: var(--text-strong); box-shadow: 0 2px 10px rgba(11, 37, 64, .28); transition: transform .15s ease; }
+.compare.is-dragging .compare__handle { transform: translate(-50%, -50%) scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .compare__handle { transition: none; } }
+
 /* ===== Anak perusahaan: kartu statis ===== */
 .works .company-grid--home { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-top: 0; padding-bottom: 0; }
 .works .company-grid--home:has(> :nth-child(2):last-child) { max-width: 920px; }
@@ -91,6 +101,7 @@
   .values__head { position: static; }
   .figure { justify-self: start; max-width: 520px; }
   .figure img { aspect-ratio: 16 / 10; }
+  .compare { aspect-ratio: 16 / 10; }
   .area { grid-template-columns: 3rem minmax(0, 1fr) auto; }
   .area__title { grid-column: 2; grid-row: 1; }
   .area__desc { grid-column: 2; grid-row: 2; }

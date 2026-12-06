@@ -47,6 +47,7 @@ Tambah objek di **awal** daftar `ARTICLES` (terbaru di atas). `body` berisi blok
 
 - **Info kantor** (alamat, email, telepon, jam kerja): langsung di `kontak.html` (cari komentar `TODO`).
 - **Teks hero** dan tautan beranda: `index.html`. Judul 3DY GROUP ada di `src/features/home/hero-liquid.tsx`.
+- **Teks bagian pengantar beranda** ("Keahlian yang berbeda. Satu lingkup yang sama." dan paragrafnya): `intro` di `src/data/company.ts`.
 - **Foto hero dan foto pengantar** (sementara dari Unsplash): `index.html` dan `src/features/home/statement.tsx`.
 - **Navbar dan footer:** `partials/nav.html` dan `partials/footer.html`.
 - **Judul dan deskripsi SEO** tiap halaman: bagian `<title>` dan `<meta name="description">` di berkas HTML-nya.

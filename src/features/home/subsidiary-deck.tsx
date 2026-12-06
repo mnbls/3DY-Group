@@ -14,6 +14,9 @@ export function SubsidiaryDeck() {
     <div className="deck">
       <CardDeckCarousel
         ariaLabel="Anak perusahaan 3DY Group"
+        aspect="16 / 9"
+        cardWidth="min(88vw, 680px)"
+        scatter={4}
         slides={filled.map((s) => ({
           image: s.photo,
           imageFocus: s.photoFocus,

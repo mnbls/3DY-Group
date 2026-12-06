@@ -5,6 +5,8 @@
 .nav.is-scrolled { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); border-bottom-color: var(--line); }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); }
 .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font: 800 1rem/1 var(--display); font-stretch: 118%; letter-spacing: .06em; color: var(--text-strong); }
+/* Di beranda judul besar "3DY GROUP" sudah tampil di hero, jadi logo navigasi disembunyikan (tempatnya tetap, tautan lain tidak bergeser). */
+.is-home .nav .brand { visibility: hidden; }
 .brand__dot { width: 10px; height: 10px; background: var(--accent-fill); border-radius: 2px; }
 .nav__links { display: flex; align-items: center; gap: 2rem; white-space: nowrap; }
 .nav__links a:not(.btn) { text-decoration: none; font-size: .92rem; font-weight: 500; color: var(--text); transition: color .2s; }

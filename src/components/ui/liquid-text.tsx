@@ -45,6 +45,8 @@ export interface LiquidTextProps {
   /** Upper bound for the font size in CSS px. The type shrinks to fit narrower containers. */
   fontSize?: number;
   fontWeight?: number;
+  /** Lebar huruf untuk font variabel yang punya sumbu lebar (mis. Archivo). Default "normal". */
+  fontStretch?: FontStretch;
   fontFamily?: string;
   /** A slow drifting blob keeps the surface alive when nobody is pointing at it. Default true. */
   autoplay?: boolean;
@@ -138,11 +140,26 @@ interface Layout {
   height: number;
   fontSize: number;
   font: string;
+  stretch: FontStretch;
   tracking: number;
   baseline: number;
   textWidth: number;
   inkTop: number;
   inkBottom: number;
+}
+
+/** Lebar huruf untuk font variabel (mis. Archivo "expanded" = 125%). Kanvas hanya menerima kata kunci. */
+export type FontStretch =
+  | "normal"
+  | "semi-expanded"
+  | "expanded"
+  | "extra-expanded"
+  | "semi-condensed"
+  | "condensed";
+
+function applyStretch(ctx: CanvasRenderingContext2D, stretch: FontStretch) {
+  if ("fontStretch" in ctx)
+    (ctx as CanvasRenderingContext2D & { fontStretch: string }).fontStretch = stretch;
 }
 
 function computeLayout(
@@ -151,11 +168,13 @@ function computeLayout(
   family: string,
   weight: number,
   maxFont: number,
+  stretch: FontStretch,
 ): Layout | null {
   const ctx = getScratch();
   if (!ctx || width < 8) return null;
   const setFont = (px: number) => {
     ctx.font = `${weight} ${px}px ${family}`;
+    applyStretch(ctx, stretch);
     if ("letterSpacing" in ctx)
       (
         ctx as CanvasRenderingContext2D & { letterSpacing: string }
@@ -175,6 +194,7 @@ function computeLayout(
     height,
     fontSize,
     font: `${weight} ${fontSize}px ${family}`,
+    stretch,
     tracking: -0.025 * fontSize,
     baseline,
     textWidth: m.width,
@@ -251,6 +271,7 @@ function buildField(layout: Layout, text: string): Field | null {
   if (!ctx) return null;
   ctx.scale(scale, scale);
   ctx.font = layout.font;
+  applyStretch(ctx, layout.stretch);
   if ("letterSpacing" in ctx)
     (
       ctx as CanvasRenderingContext2D & { letterSpacing: string }
@@ -695,6 +716,7 @@ export function LiquidText({
   tone,
   fontSize = 240,
   fontWeight = 700,
+  fontStretch = "normal",
   fontFamily,
   autoplay = true,
   frozen = false,
@@ -925,7 +947,7 @@ export function LiquidText({
     const fontSpec = `${fontWeight} 100px ${family}`;
     const run = () => {
       if (cancelled) return;
-      const lay = computeLayout(width, text, family, fontWeight, fontSize);
+      const lay = computeLayout(width, text, family, fontWeight, fontSize, fontStretch);
       if (!lay) return;
       const field = buildField(lay, text);
       if (!field) return;
@@ -990,6 +1012,7 @@ export function LiquidText({
     width,
     text,
     fontWeight,
+    fontStretch,
     fontFamily,
     fontSize,
     fontsReady,
@@ -1111,6 +1134,7 @@ export function LiquidText({
           fontFamily ??
           "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif",
         fontWeight,
+        fontStretch,
       }}
     >
       {showFallback ? (

@@ -9,7 +9,7 @@
 .hero__eyebrow { display: flex; align-items: center; gap: .7rem; color: var(--text); margin-bottom: 1.6rem; }
 .dot { width: 7px; height: 7px; background: var(--accent-fill); border-radius: 50%; flex: none; }
 .hero__liquid { width: min(100%, 980px); margin: -1rem 0 1.25rem -2.5%; }
-.hero__fallback { color: var(--accent); display: block; font-size: clamp(3rem, 11vw, 9rem); padding: .2em 0 0 2.5%; }
+.hero__fallback { color: var(--text-strong); display: block; font-size: clamp(3rem, 11vw, 9rem); padding: .2em 0 0 2.5%; }
 .hero__lead { max-width: 46ch; font-size: 1.1rem; color: var(--text); margin-bottom: 2rem; }
 .hero__scroll { position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); text-decoration: none; margin: 0; }
 .hero__scroll::after { content: ""; display: block; width: 1px; height: 28px; margin: .6rem auto 0; background: var(--line-2); }

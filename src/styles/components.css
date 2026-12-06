@@ -1,15 +1,18 @@
 /* Komponen yang dipakai di banyak halaman: tombol, tag, dan chip filter. */
 
 /* ===== Tombol ===== */
+/* Aturan bentuk: tombol bersudut 6px, kartu var(--radius) 16px, tag dan chip berbentuk pil.
+   Tanpa panah dan tanpa efek terangkat: hover hanya menggeser warna, dan tombol mengecil sedikit saat ditekan. */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
-  padding: .8rem 1.2rem; border-radius: 999px; border: 1px solid transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  padding: .85rem 1.3rem; border-radius: 6px; border: 1px solid transparent;
   background: var(--text-strong); color: var(--on-strong);
   font: 600 .92rem/1.2 var(--sans); text-decoration: none; cursor: pointer;
-  transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  transition: transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
 }
-.btn:hover { transform: translateY(-2px); }
-.btn--sm { padding: .55rem 1rem; font-size: .85rem; }
+.btn:hover { background: color-mix(in srgb, var(--text-strong) 88%, var(--accent)); }
+.btn:active { transform: scale(.98); }
+.btn--sm { padding: .6rem 1rem; font-size: .85rem; }
 .btn--dark, .btn--ghost, .btn--ghost-light { background: color-mix(in srgb, var(--text-strong) 5%, transparent); color: var(--text-strong); border-color: var(--line-2); }
 .btn--dark:hover, .btn--ghost:hover, .btn--ghost-light:hover { background: var(--text-strong); color: var(--on-strong); border-color: var(--text-strong); }
 .btn--accent { background: var(--accent-fill); color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -28,4 +31,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
+  .btn:active { transform: none; }
 }

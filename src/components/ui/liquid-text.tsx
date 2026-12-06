@@ -142,6 +142,8 @@ interface Layout {
   font: string;
   stretch: FontStretch;
   tracking: number;
+  /** Jarak antar-baseline untuk teks bertingkat ("\n"). */
+  lineGap: number;
   baseline: number;
   textWidth: number;
   inkTop: number;
@@ -180,15 +182,22 @@ function computeLayout(
         ctx as CanvasRenderingContext2D & { letterSpacing: string }
       ).letterSpacing = `${-0.025 * px}px`;
   };
-  setFont(100);
-  const w100 = Math.max(1, ctx.measureText(text).width);
+  // Teks boleh berisi "\n": tiap baris digambar rata kiri, blok seluruhnya tetap di tengah kanvas.
+  const lines = text.split("\n");
+  const widest = (px: number) => {
+    setFont(px);
+    return Math.max(1, ...lines.map((l) => ctx.measureText(l).width));
+  };
+  const w100 = widest(100);
   const fontSize = Math.max(14, Math.min(maxFont, (width * 0.82 * 100) / w100));
-  setFont(fontSize);
-  const m = ctx.measureText(text);
+  const textWidth = widest(fontSize);
+  const m = ctx.measureText(lines.join(""));
   const asc = m.actualBoundingBoxAscent || fontSize * 0.72;
   const desc = m.actualBoundingBoxDescent || 0;
-  const height = Math.round(fontSize * 1.6);
-  const baseline = height * 0.53 + (asc - desc) / 2;
+  const lineGap = fontSize * 0.92;
+  const extra = (lines.length - 1) * lineGap;
+  const height = Math.round(fontSize * 1.6 + extra);
+  const baseline = height * 0.53 + (asc - desc) / 2 - extra / 2;
   return {
     width,
     height,
@@ -197,9 +206,10 @@ function computeLayout(
     stretch,
     tracking: -0.025 * fontSize,
     baseline,
-    textWidth: m.width,
+    lineGap,
+    textWidth,
     inkTop: baseline - asc,
-    inkBottom: baseline + desc,
+    inkBottom: baseline + extra + desc,
   };
 }
 
@@ -276,10 +286,13 @@ function buildField(layout: Layout, text: string): Field | null {
     (
       ctx as CanvasRenderingContext2D & { letterSpacing: string }
     ).letterSpacing = `${layout.tracking}px`;
-  ctx.textAlign = "center";
+  ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = "#fff";
-  ctx.fillText(text, layout.width / 2, layout.baseline);
+  const left = (layout.width - layout.textWidth) / 2;
+  text.split("\n").forEach((line, i) => {
+    ctx.fillText(line, left, layout.baseline + i * layout.lineGap);
+  });
   const img = ctx.getImageData(0, 0, w, h).data;
 
   const n = w * h;
@@ -1140,9 +1153,9 @@ export function LiquidText({
       {showFallback ? (
         <span
           aria-hidden="true"
-          className="block w-full whitespace-nowrap text-center"
+          className="block w-full whitespace-pre text-center"
           style={{
-            lineHeight: 1.6,
+            lineHeight: text.includes("\n") ? 0.92 : 1.6,
             color: color ?? palette.text,
             fontSize: layout ? layout.fontSize : "clamp(48px, 14vw, 160px)",
             letterSpacing: "-0.025em",

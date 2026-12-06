@@ -9,7 +9,7 @@ import LiquidText from "@/components/ui/liquid-text"
 export function HeroLiquid() {
   return (
     <LiquidText
-      text="3DY GROUP"
+      text={"3DY\nGROUP"}
       tone="light"
       fontSize={230}
       fontWeight={900}

@@ -7,7 +7,7 @@
 .hero__media::before { content: ""; position: absolute; inset: 0; background: #8ccaf2; mix-blend-mode: multiply; z-index: 1; }
 .hero__media::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .2) 35%, rgba(255, 255, 255, .6) 78%, var(--bg) 100%), linear-gradient(90deg, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, .6) 45%, transparent 75%); }
 .dot { width: 7px; height: 7px; background: var(--accent-fill); border-radius: 50%; flex: none; }
-.hero__liquid { width: min(100%, 980px); margin: -1rem 0 1.25rem -2.5%; }
+.hero__liquid { width: min(100%, 620px); margin: -1rem 0 1.25rem -2.5%; }
 .hero__fallback { color: var(--text-strong); display: block; font-size: clamp(3rem, 11vw, 9rem); padding: .2em 0 0 2.5%; }
 .hero__lead { max-width: 46ch; font-size: 1.1rem; color: var(--text); margin-bottom: 2rem; }
 .hero__scroll { position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); text-decoration: none; margin: 0; }

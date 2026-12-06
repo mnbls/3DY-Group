@@ -13,7 +13,7 @@ import { HeroLiquid } from "@/features/home/hero-liquid"
 import { HomeQuote } from "@/features/home/quote"
 import { HomeStatement } from "@/features/home/statement"
 import { HomeStats } from "@/features/home/stats"
-import { SubsidiaryCards } from "@/features/home/subsidiary-cards"
+import { SubsidiaryDeck } from "@/features/home/subsidiary-deck"
 import { HomeValues } from "@/features/home/values"
 import { FooterAreas } from "@/features/layout/footer-areas"
 import SubsidiariesPage from "@/features/subsidiaries/subsidiaries-page"
@@ -30,7 +30,7 @@ const MOUNTS: [id: string, node: ReactNode][] = [
   ["home-statement", <HomeStatement />],
   ["home-featured", <FeaturedSubsidiary />],
   ["home-areas", <HomeAreas />],
-  ["home-subsidiaries", <SubsidiaryCards />],
+  ["home-subsidiaries", <SubsidiaryDeck />],
   ["home-stats", <HomeStats />],
   ["home-values", <HomeValues />],
   ["home-quote", <HomeQuote />],

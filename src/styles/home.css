@@ -2,12 +2,12 @@
 
 /* ===== Hero ===== */
 .hero { position: relative; display: flex; align-items: flex-end; min-height: max(640px, 100svh); margin-top: calc(var(--nav-h) * -1); padding: calc(var(--nav-h) + 4rem) 0 6.5rem; overflow: hidden; isolation: isolate; }
-.hero__media { position: absolute; inset: 0; z-index: -1; background: #1a0d06; }
-.hero__media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.2) brightness(1.05); }
-.hero__media::before { content: ""; position: absolute; inset: 0; background: #c4521c; mix-blend-mode: multiply; z-index: 1; }
-.hero__media::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(11, 11, 12, .45) 0%, rgba(11, 11, 12, .1) 35%, rgba(11, 11, 12, .65) 78%, var(--bg) 100%), linear-gradient(90deg, rgba(11, 11, 12, .65) 0%, transparent 62%); }
+.hero__media { position: absolute; inset: 0; z-index: -1; background: #dceefc; }
+.hero__media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05) brightness(1.2); }
+.hero__media::before { content: ""; position: absolute; inset: 0; background: #8ccaf2; mix-blend-mode: multiply; z-index: 1; }
+.hero__media::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .2) 35%, rgba(255, 255, 255, .6) 78%, var(--bg) 100%), linear-gradient(90deg, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, .6) 45%, transparent 75%); }
 .hero__eyebrow { display: flex; align-items: center; gap: .7rem; color: var(--text); margin-bottom: 1.6rem; }
-.dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; flex: none; }
+.dot { width: 7px; height: 7px; background: var(--accent-fill); border-radius: 50%; flex: none; }
 .hero__liquid { width: min(100%, 980px); margin: -1rem 0 1.25rem -2.5%; }
 .hero__fallback { display: block; font-size: clamp(3rem, 11vw, 9rem); padding: .2em 0 0 2.5%; }
 .hero__lead { max-width: 46ch; font-size: 1.1rem; color: var(--text); margin-bottom: 2rem; }
@@ -19,7 +19,7 @@
 /* ===== Pengantar ===== */
 .statement { padding: clamp(4rem, 8vw, 7rem) 0; }
 .statement__grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-.statement__lead { font-size: clamp(1.7rem, 3.2vw, 2.8rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; color: var(--text-strong); margin-bottom: 1.5rem; max-width: 24ch; }
+.statement__lead { font-family: var(--sans); font-stretch: 100%; font-variation-settings: normal; font-size: clamp(1.7rem, 3.2vw, 2.8rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; color: var(--text-strong); margin-bottom: 1.5rem; max-width: 24ch; }
 .statement__lead em { font-style: italic; color: var(--accent); font-weight: 600; }
 .statement__body { color: var(--muted); font-size: 1.15rem; max-width: 46ch; margin-bottom: 1.75rem; }
 .figure { margin: 0; max-width: 420px; width: 100%; justify-self: end; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
@@ -27,10 +27,15 @@
 .figure figcaption { display: flex; justify-content: space-between; margin: 0; padding: .8rem 1rem; background: var(--surface); }
 .figure figcaption span { margin: 0; }
 
+/* ===== Anak perusahaan: kartu statis ===== */
+.works .company-grid--home { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-top: 0; padding-bottom: 0; }
+.works .company-grid--home:has(> :nth-child(2):last-child) { max-width: 920px; }
+.works__more { margin: 2.5rem 0 0; }
+
 /* ===== Bidang usaha ===== */
 .area-list { border-bottom: 1px solid var(--line); }
 .area { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: 1.5rem; align-items: start; padding: 1.75rem 0; border-top: 1px solid var(--line); text-decoration: none; transition: padding .25s ease, background .25s; }
-.area:hover { padding-left: 1rem; background: linear-gradient(90deg, rgba(232, 98, 44, .08), transparent 60%); }
+.area:hover { padding-left: 1rem; background: linear-gradient(90deg, rgba(140, 202, 242, .18), transparent 60%); }
 .area__n { margin: .55rem 0 0; color: var(--accent); }
 .area__title { display: block; font: 800 clamp(1.1rem, 1.8vw, 1.5rem)/1.2 var(--display); font-stretch: 112%; text-transform: uppercase; letter-spacing: .01em; color: var(--text-strong); }
 .area__body { display: contents; }
@@ -59,7 +64,7 @@
 /* ===== Nilai ===== */
 .values__grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
 .values__head { position: sticky; top: 110px; }
-.values__head h2 { font-size: clamp(2rem, 4.4vw, 3.6rem); }
+.values__head h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); }
 .value-list li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; padding: 1.75rem 0; border-top: 1px solid var(--line); }
 .value-list li:last-child { border-bottom: 1px solid var(--line); }
 .value__n { margin: .45rem 0 0; color: var(--accent); }
@@ -74,8 +79,9 @@
 .quote figcaption { margin: 0; }
 
 /* ===== Ajakan besar ===== */
-.cta-big { padding: clamp(5rem, 11vw, 9rem) 0; text-align: center; border-top: 1px solid var(--line); background: radial-gradient(60% 80% at 50% 120%, rgba(232, 98, 44, .16), transparent 70%); }
-.cta-big h2 { font-size: clamp(2.2rem, 6.4vw, 5.6rem); max-width: 16ch; margin: 0 auto .6em; }
+.cta-big { padding: clamp(5rem, 11vw, 9rem) 0; text-align: center; border-top: 1px solid var(--line); background: radial-gradient(60% 80% at 50% 120%, rgba(140, 202, 242, .35), transparent 70%); }
+.cta-big h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); max-width: 18ch; margin: 0 auto .4em; }
+.cta-big__lead { color: var(--muted); max-width: 52ch; margin: 0 auto 2rem; }
 .cta-big .hero__cta { justify-content: center; }
 
 @media (max-width: 1024px) {
@@ -102,7 +108,11 @@
 /* ===== Merek: deretan nama merek yang bergerak pelan ===== */
 .brands-band { padding: 2.25rem 0 2.5rem; border-bottom: 1px solid var(--line); }
 .brands-band:has(#home-brands:empty) { display: none; }
-.marquee__label { margin-bottom: 1.25rem; }
+.marquee__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.marquee__label { margin: 0; }
+.marquee__toggle { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding: .35rem .8rem; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; color: var(--text-strong); font: 500 .75rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.marquee__toggle:hover { border-color: var(--text-strong); }
+.marquee.is-paused .marquee__track { animation-play-state: paused; }
 .marquee__viewport { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee__track { display: flex; flex: none; gap: 3.5rem; padding-right: 3.5rem; margin: 0; list-style: none; animation: marquee 60s linear infinite; }
 .marquee__track li { font: 700 clamp(1.15rem, 2vw, 1.6rem)/1 var(--display); font-stretch: 112%; text-transform: uppercase; letter-spacing: .01em; color: var(--muted); white-space: nowrap; }
@@ -112,6 +122,7 @@
   .marquee__viewport { mask-image: none; padding-inline: 24px; }
   .marquee__track { flex-wrap: wrap; flex: 1; gap: 1rem 2rem; padding: 0; animation: none; }
   .marquee__track[aria-hidden] { display: none; }
+  .marquee__toggle { display: none; }
 }
 
 /* ===== Sorotan anak perusahaan ===== */

@@ -1,8 +1,6 @@
 /* Carousel melengkung anak perusahaan di beranda (komponen: components/ui/arc-carousel.tsx). */
 
 /* ===== Anak perusahaan (carousel melengkung) ===== */
-.works .section-head { margin-bottom: .5rem; }
-.works .section-head h2 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); margin: 0; }
 .arc { position: relative; overflow: hidden; padding: 2.5rem 0 1rem; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .arc.is-dragging { cursor: grabbing; }
 .arc.has-cursor, .arc.has-cursor a { cursor: none; }
@@ -18,12 +16,7 @@
 .arc__controls { display: flex; align-items: center; gap: .5rem; padding-top: 1.5rem; }
 .arc__count { margin: 0 0 0 .75rem; font-variant-numeric: tabular-nums; color: var(--text); }
 .arc__controls button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--text-strong); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-.arc__controls button:hover { background: var(--text-strong); color: var(--accent-ink); border-color: var(--text-strong); }
-.arc__cursor { position: absolute; left: 0; top: 0; z-index: 5; display: grid; place-items: center; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--text-strong); color: var(--accent-ink); font: 600 .78rem/1 var(--sans); pointer-events: none; opacity: 0; scale: .6; transition: opacity .2s, scale .2s; }
+.arc__controls button:hover { background: var(--text-strong); color: var(--on-strong); border-color: var(--text-strong); }
+.arc__cursor { position: absolute; left: 0; top: 0; z-index: 5; display: grid; place-items: center; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--text-strong); color: var(--on-strong); font: 600 .78rem/1 var(--sans); pointer-events: none; opacity: 0; scale: .6; transition: opacity .2s, scale .2s; }
 .arc.has-cursor .arc__cursor { opacity: 1; scale: 1; }
 @media (pointer: coarse) { .arc__cursor { display: none; } }
-.works__more { margin: 2.5rem 0 0; text-align: right; }
-
-@media (max-width: 720px) {
-  .works__more { text-align: left; }
-}

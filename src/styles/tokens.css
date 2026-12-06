@@ -1,23 +1,44 @@
 /* Token desain 3DY Group: warna, ukuran, dan jenis huruf.
-   Acuan: hitam pekat, teks putih tulang, satu aksen oranye bakar. Ubah warna/ukuran dasar hanya di sini. */
+   Palet putih dan biru muda: isi di atas putih, bagian selang-seling dan pita (hero, angka, footer)
+   biru muda lewat kelas .theme-band. Teks biru tua. Ubah warna/ukuran dasar hanya di sini.
+   Kontras WCAG AA (terhadap #ffffff / #eef6fd / #dceefc):
+   --text 11,4/10,5/9,6 · --muted 6,0/5,5/5,1 · --accent 6,6/6,0/5,5 · teks biru tua di tombol biru muda 8,8. */
 
 :root {
-  --bg: #0b0b0c;
-  --bg-2: #111113;
-  --surface: #161618;
-  --surface-2: #1d1d20;
-  --line: rgba(218, 216, 210, 0.12);
-  --line-2: rgba(218, 216, 210, 0.24);
-  --text: #dad8d2;
-  --text-strong: #f4f2ec;
-  --muted: #9a988f;
-  --accent: #e8622c;
-  --accent-ink: #0b0b0c;
-  --brown: #9e7f6f;
+  --bg: #ffffff;
+  --bg-2: #eef6fd;
+  --surface: #ffffff;
+  --surface-2: #e3f0fb;
+  --line: rgba(11, 37, 64, 0.12);
+  --line-2: rgba(11, 37, 64, 0.22);
+  --text: #2a3b4f;
+  --text-strong: #0b2540;
+  --muted: #52657a;
+  /* Biru untuk teks dan garis (lolos 4,5:1 di semua latar). */
+  --accent: #155fa3;
+  /* Biru muda untuk isi tombol dan bidang besar, dengan teks --accent-ink. */
+  --accent-fill: #8ccaf2;
+  --accent-fill-hover: #a6d7f6;
+  --accent-ink: #0b2540;
+  /* Teks di atas bidang --text-strong (tombol utama, chip aktif). */
+  --on-strong: #ffffff;
+  --brown: #4a6a8a;
+  --danger: #b3261e;
   --radius: 16px;
   --wrap: 1280px;
   --nav-h: 72px;
   --display: "Archivo Variable", "Archivo", "Arial Black", system-ui, sans-serif;
   --sans: "Onest Variable", "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+
+/* Pita biru muda: hero, pita angka, dan footer. */
+.theme-band {
+  --bg: #dceefc;
+  --bg-2: #cfe7fa;
+  --surface: #eef6fd;
+  --surface-2: #e3f0fb;
+  color: var(--text);
+  background: var(--bg);
 }

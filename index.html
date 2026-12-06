@@ -12,7 +12,7 @@
 
 <main id="konten">
   <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero theme-band" aria-labelledby="hero-title">
     <div class="hero__media" aria-hidden="true">
       <!-- TODO: ganti dengan foto 3DY Group (gedung, kantor, atau proyek). Foto sementara dari Unsplash. -->
       <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=75" alt="" width="2000" height="1333" fetchpriority="high">
@@ -49,16 +49,15 @@
     </div>
   </section>
 
-  <!-- ANAK PERUSAHAAN: carousel melengkung (React: src/components/ui/arc-carousel.tsx, data: src/data/subsidiaries.ts) -->
+  <!-- ANAK PERUSAHAAN: kartu statis (React: src/features/home/subsidiary-cards.tsx, data: src/data/subsidiaries.ts) -->
   <section class="section works" aria-labelledby="works-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="works-title" class="display">Anak perusahaan</h2>
-        <p class="lead">Perusahaan-perusahaan di bawah 3DY Group. Geser atau pilih salah satu untuk melihat profilnya.</p>
+        <p class="mono-label">Anak perusahaan</p>
+        <h2 id="works-title">Perusahaan di bawah 3DY Group</h2>
+        <p class="lead">Pilih salah satu untuk melihat profil, bidang usaha, dan merek yang ditanganinya.</p>
       </div>
-    </div>
-    <div id="home-arc"></div>
-    <div class="wrap">
+      <div id="home-subsidiaries"></div>
       <p class="works__more"><a class="link-arrow" href="/anak-perusahaan.html">Lihat semua anak perusahaan</a></p>
     </div>
   </section>
@@ -73,7 +72,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="mono-label">Bidang usaha</p>
-        <h2 id="areas-title" class="display">Bidang berbeda.<br>Satu grup.</h2>
+        <h2 id="areas-title">Bidang berbeda.<br>Satu grup.</h2>
         <p class="lead">Setiap bidang dikelola anak perusahaan yang fokus dan berpengalaman di bidangnya.</p>
       </div>
       <div id="home-areas"></div>
@@ -82,7 +81,7 @@
   </section>
 
   <!-- ANGKA -->
-  <section class="stats-band" aria-label="3DY Group dalam angka">
+  <section class="stats-band theme-band" aria-label="3DY Group dalam angka">
     <div class="wrap"><div id="home-stats"></div></div>
   </section>
 
@@ -91,7 +90,7 @@
     <div class="wrap values__grid">
       <div class="values__head">
         <p class="mono-label">Cara kami bekerja</p>
-        <h2 id="values-title" class="display">Nilai yang sama.<br>Di setiap perusahaan.</h2>
+        <h2 id="values-title">Nilai yang sama.<br>Di setiap perusahaan.</h2>
         <p class="lead">Dasar cara kerja grup dan anak-anak perusahaannya.</p>
       </div>
       <div id="home-values"></div>
@@ -110,7 +109,7 @@
       <div class="section-head section-head--split">
         <div>
           <p class="mono-label">Wawasan</p>
-          <h2 id="artikel-title" class="display">Berita dan artikel</h2>
+          <h2 id="artikel-title">Berita dan artikel</h2>
         </div>
         <a class="link-arrow" href="/artikel.html">Lihat semua</a>
       </div>
@@ -119,16 +118,18 @@
   </section>
 
   <!-- AJAKAN -->
-  <!-- Label berayun (React: src/features/home/cta-pendulum.tsx). Isi #home-cta tampil bila JavaScript mati. -->
-  <section class="cta-pendulum" aria-label="Ajakan bekerja sama">
-    <div id="home-cta" class="cta-pendulum__mount">
-      <div class="cta-big">
-        <div class="wrap">
-          <h2 class="display">Ingin bekerja sama dengan 3DY Group?</h2>
-          <div class="hero__cta">
-            <a class="btn" href="/kontak.html">Hubungi kami <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--dark" href="/tentang.html#struktur">Lihat struktur grup <span aria-hidden="true">→</span></a>
-          </div>
+  <!-- Ajakan penutup: blok statis yang selalu tampil. Di atasnya label berayun sebagai hiasan
+       (React: src/features/home/cta-pendulum.tsx); tanpa JavaScript hiasan itu tidak dipasang. -->
+  <section class="cta-pendulum" aria-labelledby="cta-title">
+    <div id="home-cta" class="cta-pendulum__mount" aria-hidden="true"></div>
+    <div class="cta-big">
+      <div class="wrap">
+        <p class="mono-label">Kerja sama</p>
+        <h2 id="cta-title">Ingin bekerja sama dengan 3DY Group?</h2>
+        <p class="cta-big__lead">Untuk informasi umum, kerja sama, media, atau pertanyaan tentang salah satu anak perusahaan kami.</p>
+        <div class="hero__cta">
+          <a class="btn btn--accent" href="/kontak.html?topik=kerja-sama#formulir">Hubungi kami <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--dark" href="/tentang.html#struktur">Lihat struktur grup <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>

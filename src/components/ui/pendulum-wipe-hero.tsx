@@ -31,8 +31,9 @@ export type PendulumWipeHeroProps = {
   srTitle: string
   /** Kalimat pendukung di bawah judul. */
   tagline?: string
-  ctaLabel: string
-  ctaHref: string
+  /** Tombol utama, opsional: tanpa ini komponen hanya hiasan bergerak. */
+  ctaLabel?: string
+  ctaHref?: string
   /** Tautan kedua yang lebih kecil, opsional. */
   secondaryLabel?: string
   secondaryHref?: string
@@ -42,12 +43,14 @@ export type PendulumWipeHeroProps = {
   charmLabel?: string
   /** Tetap berayun saat tidak disentuh. */
   autoplay?: boolean
+  /** Hanya hiasan: disembunyikan dari pembaca layar dan urutan tab; ajakan nyata ada di luar komponen. */
+  decorative?: boolean
   className?: string
 }
 
-const INK = "#0b0b0c"
-const BONE = "#f4f2ec"
-const ACCENT = "#e8622c"
+const INK = "#0b2540"
+const BONE = "#ffffff"
+const ACCENT = "#8ccaf2"
 const DISPLAY = '"Archivo Variable", "Archivo", "Arial Black", sans-serif'
 /** 112.5% = "semi-expanded" pada sumbu lebar Archivo. */
 const STRETCH = 112.5
@@ -57,10 +60,9 @@ const CHARM_SVG =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 292">' +
-      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f27a42"/><stop offset="1" stop-color="#c8481a"/></linearGradient></defs>' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe3fa"/><stop offset="1" stop-color="#6db8ec"/></linearGradient></defs>' +
       '<path fill="url(#g)" fill-rule="evenodd" d="M62 44h116a26 26 0 0 1 26 26v196a26 26 0 0 1-26 26H62a26 26 0 0 1-26-26V70a26 26 0 0 1 26-26zm58 12a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/>' +
-      '<text x="120" y="190" text-anchor="middle" font-family="Archivo Black,Arial Black,Impact,sans-serif" font-weight="900" font-size="64" fill="#0b0b0c">3DY</text>' +
-      '<rect x="68" y="214" width="104" height="5" rx="2.5" fill="#0b0b0c" opacity=".35"/>' +
+      '<rect x="68" y="214" width="104" height="5" rx="2.5" fill="#0b2540" opacity=".35"/>' +
       '<circle cx="120" cy="22" r="14" fill="none" stroke="#c9c6bd" stroke-width="5"/>' +
       "</svg>",
   )
@@ -229,6 +231,7 @@ export function PendulumWipeHero({
   charm = CHARM_SVG,
   charmLabel = "Ayunkan label untuk membalik halaman",
   autoplay = true,
+  decorative = false,
   className,
 }: PendulumWipeHeroProps) {
   const reducedMotion = useReducedMotion()
@@ -593,20 +596,24 @@ export function PendulumWipeHero({
             </span>
           ))}
         </p>
-        <div className="pwh-foot pwh-fade">
-          {tagline ? <p className="pwh-tagline">{tagline}</p> : null}
-          <div className="pwh-actions">
-            <a className="pwh-cta" href={ctaHref} tabIndex={tab}>
-              {ctaLabel}
-              <ArrowIcon />
-            </a>
-            {secondaryLabel && secondaryHref ? (
-              <a className="pwh-sub" href={secondaryHref} tabIndex={tab}>
-                {secondaryLabel}
-              </a>
-            ) : null}
+        {tagline || ctaLabel ? (
+          <div className="pwh-foot pwh-fade">
+            {tagline ? <p className="pwh-tagline">{tagline}</p> : null}
+            <div className="pwh-actions">
+              {ctaLabel && ctaHref ? (
+                <a className="pwh-cta" href={ctaHref} tabIndex={tab}>
+                  {ctaLabel}
+                  <ArrowIcon />
+                </a>
+              ) : null}
+              {secondaryLabel && secondaryHref ? (
+                <a className="pwh-sub" href={secondaryHref} tabIndex={tab}>
+                  {secondaryLabel}
+                </a>
+              ) : null}
+            </div>
           </div>
-        </div>
+        ) : null}
       </div>
     )
   }
@@ -616,9 +623,10 @@ export function PendulumWipeHero({
       ref={rootRef}
       className={"pwh-root" + (className ? " " + className : "")}
       onPointerMove={onRootMove}
+      aria-hidden={decorative || undefined}
       style={{ height, "--pwh-ink": INK, "--pwh-bone": BONE, "--pwh-accent": ACCENT, "--pwh-stretch": STRETCH + "%", "--pwh-display": DISPLAY } as React.CSSProperties}
     >
-      <h2 className="sr-only">{srTitle}</h2>
+      {decorative ? null : <h2 className="sr-only">{srTitle}</h2>}
       {renderFace("L")}
       <div ref={shadeRef} className="pwh-shade" style={{ zIndex: 1 }} />
       {renderFace("R")}
@@ -634,7 +642,7 @@ export function PendulumWipeHero({
           className="pwh-charm"
           aria-label={charmLabel}
           // Dengan "kurangi gerakan" label hanya hiasan diam: keluar dari urutan tab.
-          tabIndex={reducedMotion ? -1 : undefined}
+          tabIndex={reducedMotion || decorative ? -1 : undefined}
           aria-hidden={reducedMotion ? true : undefined}
           onPointerDown={onCharmDown}
           onPointerMove={onCharmMove}
@@ -644,6 +652,12 @@ export function PendulumWipeHero({
           style={{ width: charmSize, height: charmSize * 1.2167 }}
         >
           <img src={charm} alt="" width={Math.round(charmSize)} height={Math.round(charmSize * 1.2167)} draggable={false} />
+          {/* Tulisan label memakai font situs yang benar-benar dimuat (gambar SVG tak bisa memuat font web). */}
+          {charm === CHARM_SVG ? (
+            <span className="pwh-charm__text" aria-hidden="true" style={{ fontSize: charmSize * 0.2667 }}>
+              3DY
+            </span>
+          ) : null}
         </button>
       </div>
     </div>

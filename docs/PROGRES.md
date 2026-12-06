@@ -79,6 +79,17 @@
 - [x] Ide dari template Muro (21st.dev): **deretan merek** yang ditangani anak perusahaan (teks, dari `brands`), **sorotan anak perusahaan** dengan tabel fakta (ditandai `featured: true`), dan **judul dua baris** ("Empat perusahaan. Satu standar kualitas.", jumlah dihitung otomatis)
 - [x] **Ajakan penutup beranda** diganti `PendulumWipeHero` (`components/ui/pendulum-wipe-hero.tsx`, dipasang lewat `features/home/cta-pendulum.tsx`, gaya `styles/pendulum.css`): label 3DY berayun, talinya menghapus halaman gelap (pertanyaan) ke terang (jawaban). Font dan warna situs, wajah terang di luar pohon aksesibilitas, satu judul statis untuk pembaca layar, "kurangi gerakan" = tali diam, isi cadangan tanpa JavaScript. Teks pertanyaan/jawaban di `cta-pendulum.tsx` hanya ajakan, tanpa klaim
 
+### Fase 8: Tema terang-dominan (6 Des 2026)
+
+Mengikuti `reports/Gaya tampilan situs company profile.md`.
+
+- [x] **Tema terang lewat token** (`styles/tokens.css`): isi di atas putih tulang `#f6f5f1`, teks `#0b0b0c`. Gelap tinggal sebagai pita `.theme-dark` di hero, pita angka, footer, dan navigasi saat di atas hero beranda (`body.page-home`). Oranye dipecah: `--accent #a8421a` untuk teks dan garis (5,1:1 di latar terang), `--accent-fill #e8622c` hanya untuk isi tombol dan bidang besar. Token baru `--on-strong` dan `--danger`. Kelas `.section--white` diganti `.section--alt`
+- [x] **Kartu statis anak perusahaan** di beranda (`features/home/subsidiary-cards.tsx`) menggantikan carousel; hanya profil yang sudah diisi (NTI, MGK). Carousel melengkung disimpan untuk dipakai lagi setelah semua profil terisi
+- [x] **Tombol jeda pita merek** (WCAG 2.2.2); di layar sentuh pita mulai dalam keadaan berhenti
+- [x] **Ajakan penutup statis** (`.cta-big` di `index.html`) selalu tampil; pendulum jadi hiasan di atasnya (`decorative`, tanpa tombol, di luar pohon aksesibilitas). Tulisan "3DY" di label kini memakai Archivo yang dimuat, bukan "Archivo Black" di dalam SVG
+- [x] **Palet putih dan biru muda** (atas permintaan pemilik, menggantikan pita gelap dan aksen oranye): latar putih, bagian selang-seling `#eef6fd`, pita `.theme-band` biru muda `#dceefc` di hero, pita angka, dan footer; teks biru tua `#0b2540`; aksen teks `#155fa3`, isi tombol biru muda `#8ccaf2`. Foto hero diberi rona biru muda dan selubung putih; judul cair, label pendulum, dan favicon ikut biru. Semua teks lolos WCAG AA (lihat komentar di `tokens.css`)
+- [x] **Satu rezim judul seksi**: h2 memakai Archivo sedikit lebar dengan sentence case di semua halaman; kapital lebar (`.display`) hanya untuk hero dan h1 halaman
+
 ## Yang belum dan butuh masukan dari 3DY Group
 
 Urut menurut dampak. Tanpa ini situs tampil publik dengan isi contoh.
@@ -106,6 +117,8 @@ Urut menurut dampak. Tanpa ini situs tampil publik dengan isi contoh.
 | Carousel dibuat sendiri | kode Arc Gallery asli hanya tersedia dengan akun 21st.dev; membuat akun atas nama pemilik bukan wewenang kami |
 | Katalog/keranjang diarsipkan, bukan dihapus | tujuan situs bukan penjualan; bisa dipulihkan dari arsip bila perlu |
 | Tidak mengarang fakta | data tidak pasti diberi tanda TODO dan placeholder, bukan diisi tebakan sebagai fakta |
+| Tema terang-dominan (6 Des 2026) | riset pembacaan (NN/g) dan pembanding: tidak ada situs peralatan kantor/TI yang gelap penuh; pilihan berbasis risiko, bukan bukti kepercayaan |
+| Palet putih dan biru muda, tanpa oranye (6 Des 2026) | permintaan pemilik; biru tua dipakai untuk teks agar kontras tetap lolos |
 | Label mono di atas judul dipertahankan | ciri desain referensi yang dipilih; pengecualian dicatat di `.impeccable/config.json` |
 
 ## Risiko dan masalah yang diketahui

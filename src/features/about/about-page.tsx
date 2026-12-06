@@ -31,7 +31,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--white" aria-labelledby="visi-title">
+      <section className="section section--alt" aria-labelledby="visi-title">
         <div className="wrap vision">
           <div>
             <h2 id="visi-title">Visi</h2>
@@ -64,7 +64,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--white" id="struktur" aria-labelledby="struktur-title">
+      <section className="section section--alt" id="struktur" aria-labelledby="struktur-title">
         <div className="wrap">
           <div className="section-head">
             <h2 id="struktur-title">Struktur grup</h2>

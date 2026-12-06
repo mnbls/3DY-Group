@@ -1,24 +1,24 @@
 import PendulumWipeHero from "@/components/ui/pendulum-wipe-hero"
-import { routes } from "@/lib/routes"
 
 // Pertanyaan tampil di wajah gelap, jawaban di wajah terang; keduanya berganti tiap ayunan.
 // Hanya ajakan dan perkenalan: tidak ada klaim tentang layanan, angka, atau klien.
-const QUESTIONS = ["INGIN BEKERJA\nSAMA DENGAN\n3DY GROUP?", "PUNYA PERTANYAAN\nTENTANG KAMI?"]
-const ANSWERS = ["MARI\nBERKENALAN.", "HUBUNGI\nKAMI."]
+// Berbeda dari judul blok ajakan di bawahnya supaya tidak terbaca dua kali.
+const QUESTIONS = ["PUNYA PERTANYAAN\nTENTANG KAMI?", "INGIN MENGENAL\nANAK PERUSAHAAN\nKAMI?"]
+const ANSWERS = ["HUBUNGI\nKAMI.", "MARI\nBERKENALAN."]
 
-/** Ajakan di akhir beranda: label 3DY berayun dan membalik halaman antara pertanyaan dan jawaban. */
+/**
+ * Hiasan di atas ajakan penutup beranda: label 3DY berayun dan membalik halaman antara pertanyaan dan jawaban.
+ * Ajakan yang sebenarnya (judul dan tombol) adalah blok statis .cta-big di index.html, jadi komponen ini
+ * disembunyikan dari pembaca layar dan urutan tab.
+ */
 export function CtaPendulum() {
   return (
     <PendulumWipeHero
-      height="clamp(560px, 86svh, 800px)"
+      decorative
+      height="clamp(380px, 62svh, 560px)"
       questions={QUESTIONS}
       answers={ANSWERS}
       srTitle="Ingin bekerja sama dengan 3DY Group?"
-      tagline="Untuk informasi umum, kerja sama, media, atau pertanyaan tentang salah satu anak perusahaan kami."
-      ctaLabel="Hubungi kami"
-      ctaHref={routes.contact}
-      secondaryLabel="Lihat struktur grup"
-      secondaryHref={routes.aboutStructure}
     />
   )
 }

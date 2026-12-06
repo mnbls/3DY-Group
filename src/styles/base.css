@@ -1,7 +1,7 @@
 /* Dasar: reset, tipografi, kelas utilitas umum, dan animasi muncul. */
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; background: var(--bg); color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; background: var(--bg); }
 body {
   margin: 0;
   font-family: var(--sans);
@@ -15,18 +15,20 @@ body {
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 h1, h2, h3 { color: var(--text-strong); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 .5em; font-weight: 700; }
-h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+/* Satu rezim judul seksi di semua halaman: Archivo sedikit lebar, sentence case.
+   Kapital lebar (.display) hanya untuk judul pendek: hero dan h1 halaman. */
+h2 { font-family: var(--display); font-stretch: 106%; font-variation-settings: "wdth" 106; font-size: clamp(1.7rem, 3vw, 2.4rem); }
 h3 { font-size: 1.25rem; }
 p, li { text-wrap: pretty; }
 p { margin: 0 0 1em; }
 h1, h2, h3 { text-wrap: balance; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
-::selection { background: var(--accent); color: var(--accent-ink); }
+::selection { background: var(--accent-fill); color: var(--accent-ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .wrap { width: min(100% - 48px, var(--wrap)); margin-inline: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip-link { position: absolute; left: 12px; top: -64px; z-index: 200; padding: .6rem 1rem; border-radius: 8px; background: var(--text-strong); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+.skip-link { position: absolute; left: 12px; top: -64px; z-index: 200; padding: .6rem 1rem; border-radius: 8px; background: var(--text-strong); color: var(--on-strong); font-weight: 600; text-decoration: none; }
 .skip-link:focus { top: 12px; }
 
 /* Judul besar: huruf kapital, berat, dan lebar. */

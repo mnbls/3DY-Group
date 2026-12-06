@@ -43,7 +43,7 @@ export function FeaturedSubsidiary() {
     <div className="featured">
       <div className="section-head">
         <p className="mono-label">Sorotan anak perusahaan</p>
-        <h2 id="featured-title" className="display">{s.name}</h2>
+        <h2 id="featured-title">{s.name}</h2>
         <p className="lead">{s.summary}</p>
       </div>
       <div className="featured__grid">

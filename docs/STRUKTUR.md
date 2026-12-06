@@ -30,7 +30,7 @@
    ├─ features/
    │   ├─ home/                    hero-liquid, statement, areas, stats, values, quote, subsidiaries-carousel
    │   ├─ about/                   about-page, group-structure
-   │   ├─ subsidiaries/            subsidiaries-page, subsidiary-list, subsidiary-profile, company-card, subsidiary-photo
+   │   ├─ subsidiaries/            subsidiaries-page, subsidiary-list, subsidiary-profile, company-parallax, company-card, subsidiary-photo
    │   ├─ articles/                articles-page, article-detail, article-card, latest-articles
    │   └─ layout/                  footer-areas
    ├─ components/ui/               komponen UI umum (path standar shadcn)

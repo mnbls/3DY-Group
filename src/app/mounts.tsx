@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client"
 import AboutPage from "@/features/about/about-page"
 import ArticlesPage from "@/features/articles/articles-page"
 import { LatestArticles } from "@/features/articles/latest-articles"
+import { SubsidiaryContacts } from "@/features/contact/subsidiary-contacts"
 import { HomeAreas } from "@/features/home/areas"
 import { BrandMarquee } from "@/features/home/brand-marquee"
 import { CtaPendulum } from "@/features/home/cta-pendulum"
@@ -39,6 +40,7 @@ const MOUNTS: [id: string, node: ReactNode][] = [
   ["tentang-root", <AboutPage />],
   ["anak-perusahaan-root", <SubsidiariesPage />],
   ["artikel-root", <ArticlesPage />],
+  ["contact-subsidiaries", <SubsidiaryContacts />],
   // Footer (semua halaman)
   ["footer-areas", <FooterAreas />],
 ]

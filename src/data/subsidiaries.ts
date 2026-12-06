@@ -126,6 +126,9 @@ export const SUBSIDIARIES: Subsidiary[] = RAW_SUBSIDIARIES.map((s) =>
 
 export const sectorOf = (s: Subsidiary) => SECTORS.find((x) => x.id === s.sector)
 
+/** Profil sudah diisi (bukan teks placeholder). */
+export const hasProfile = (s: Subsidiary) => s.summary !== PLACEHOLDER_SUMMARY
+
 /** Bidang yang benar-benar punya anak perusahaan, urut sesuai SECTORS. */
 export const activeSectors = () => SECTORS.filter((x) => SUBSIDIARIES.some((s) => s.sector === x.id))
 

@@ -16,16 +16,43 @@
     <p class="lead">Untuk informasi umum, kerja sama, media, atau pertanyaan tentang salah satu anak perusahaan kami.</p>
   </header>
 
-  <section class="contact contact--page" aria-label="Kontak dan formulir">
+  <!-- KANTOR PUSAT: kartu info (acuan: "Contact Us Page" oleh Clevision di 21st.dev).
+       TODO: ganti isi tiap kartu dengan data kontak resmi 3DY Group, lalu hapus tanda "belum diisi". -->
+  <section class="wrap office" aria-labelledby="office-title">
+    <h2 id="office-title" class="office__title">Kantor pusat 3DY Group</h2>
+    <dl class="office__cards">
+      <div class="office__card"><dt>Alamat</dt><dd>Alamat kantor pusat <span class="todo-mark">belum diisi</span></dd></div>
+      <div class="office__card"><dt>Email</dt><dd>Email resmi <span class="todo-mark">belum diisi</span></dd></div>
+      <div class="office__card"><dt>Telepon</dt><dd>Nomor kantor <span class="todo-mark">belum diisi</span></dd></div>
+      <div class="office__card"><dt>Jam kerja</dt><dd>Hari dan jam kerja <span class="todo-mark">belum diisi</span></dd></div>
+    </dl>
+  </section>
+
+  <!-- ANAK PERUSAHAAN: jalur kontak per perusahaan (React: src/features/contact/subsidiary-contacts.tsx) -->
+  <section class="wrap sub-contacts-sec" aria-labelledby="sub-contacts-title">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="mono-label">Anak perusahaan</p>
+        <h2 id="sub-contacts-title">Menghubungi anak perusahaan</h2>
+      </div>
+      <p class="lead">Kunjungi situs resmi tiap perusahaan, atau kirim pertanyaan lewat formulir di bawah.</p>
+    </div>
+    <div id="contact-subsidiaries"></div>
+    <noscript><p><a class="link-arrow" href="/anak-perusahaan.html">Lihat daftar anak perusahaan</a></p></noscript>
+  </section>
+
+  <section class="contact contact--page" id="formulir" aria-labelledby="form-title">
     <div class="wrap contact__grid">
       <div>
-        <h2>Kantor pusat</h2>
-        <!-- TODO: ganti dengan data kontak resmi 3DY Group -->
-        <dl class="contact__info">
-          <div><dt>Alamat</dt><dd>Alamat kantor pusat 3DY Group <span class="todo-mark">belum diisi</span></dd></div>
-          <div><dt>Email</dt><dd>email@perusahaan.com <span class="todo-mark">belum diisi</span></dd></div>
-          <div><dt>Telepon</dt><dd>+62 xxx xxxx xxxx <span class="todo-mark">belum diisi</span></dd></div>
-          <div><dt>Jam kerja</dt><dd>Hari dan jam kerja kantor <span class="todo-mark">belum diisi</span></dd></div>
+        <p class="mono-label">Formulir</p>
+        <h2 id="form-title">Kirim pesan</h2>
+        <p class="contact__intro">Pilih keperluan agar pesan sampai ke bagian yang tepat.</p>
+        <dl class="contact__topics">
+          <div><dt>Informasi umum</dt><dd>Pertanyaan tentang 3DY Group.</dd></div>
+          <div><dt>Kerja sama dan kemitraan</dt><dd>Ajakan bermitra dengan grup atau anak perusahaan.</dd></div>
+          <div><dt>Pertanyaan untuk anak perusahaan</dt><dd>Sebutkan nama perusahaannya di pesan.</dd></div>
+          <div><dt>Karier</dt><dd>Pertanyaan seputar lowongan dan lamaran.</dd></div>
+          <div><dt>Media dan publikasi</dt><dd>Permintaan wawancara atau informasi untuk media.</dd></div>
         </dl>
       </div>
       <noscript><p class="form__notice">Formulir memerlukan JavaScript. Silakan hubungi kami lewat email atau telepon kantor pusat.</p></noscript>

@@ -1,4 +1,33 @@
-/* Halaman Kontak: info kantor dan formulir. */
+/* Halaman Kontak: kartu kantor pusat, jalur anak perusahaan, dan formulir. */
+
+/* Kartu kantor pusat */
+.office { margin-bottom: clamp(3.5rem, 8vw, 6rem); }
+.office__title { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.25rem; }
+.office__cards { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.office__card { padding: 1.4rem 1.3rem 1.5rem; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2); }
+.office__card dt { font: 500 .78rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.office__card dd { margin: .9rem 0 0; font-weight: 500; color: var(--text-strong); line-height: 1.5; }
+.office__card .todo-mark { margin: .5rem 0 0; display: table; }
+
+/* Jalur anak perusahaan */
+.sub-contacts-sec { margin-bottom: clamp(3.5rem, 8vw, 6rem); }
+.sub-contacts-sec h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.sub-contacts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.sub-contacts__item { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto; gap: .75rem 2rem; align-items: baseline; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.sub-contacts__head h3 { margin: 0; font-size: 1.1rem; }
+.sub-contacts__head h3 a { color: var(--text-strong); text-decoration: none; }
+.sub-contacts__head h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }
+.sub-contacts__meta { margin: .35rem 0 0; font: 500 .78rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.sub-contacts__summary { margin: 0; color: var(--text); max-width: 52ch; }
+.sub-contacts__links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem 1.25rem; white-space: nowrap; }
+.sub-contacts__links a { display: inline-flex; align-items: center; gap: .3rem; padding-block: .3rem; font-weight: 600; font-size: .95rem; color: var(--text-strong); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 5px; }
+.sub-contacts__links a:hover { text-decoration-color: var(--accent); }
+
+/* Formulir: penjelasan keperluan */
+.contact__intro { color: var(--text); margin: .5rem 0 0; max-width: 40ch; }
+.contact__topics { margin: 1.75rem 0 0; display: grid; gap: 1rem; }
+.contact__topics dt { font-weight: 600; color: var(--text-strong); }
+.contact__topics dd { margin: .2rem 0 0; color: var(--muted); font-size: .95rem; }
 
 .contact { background: var(--bg-2); border-block: 1px solid var(--line); padding: clamp(3.5rem, 8vw, 6rem) 0; }
 .contact h2 { font-size: 1.5rem; }
@@ -24,7 +53,13 @@
 
 @media (max-width: 1024px) {
   .contact__grid { grid-template-columns: 1fr; gap: 2.25rem; }
+  .office__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sub-contacts__item { grid-template-columns: 1fr; }
+  .sub-contacts__links { justify-content: flex-start; }
 }
 @media (max-width: 720px) {
   .form { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .office__cards { grid-template-columns: 1fr; }
 }

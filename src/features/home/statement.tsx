@@ -2,9 +2,10 @@ import RevealCompare from "@/components/ui/reveal-compare"
 import { COMPANY } from "@/data/company"
 import { routes } from "@/lib/routes"
 
-// TODO: ganti kedua foto dengan foto 3DY Group (ruang kerja anak-anak perusahaan). Foto sementara dari Unsplash.
-const PHOTO_FIRST = "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=75"
-const PHOTO_SECOND = "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=75"
+// TODO: ganti kedua foto dengan foto 3DY Group bila sudah ada. Foto sementara dari Unsplash:
+// kiri foto arsip kantor lama (hitam putih), kanan kantor modern berkomputer dan layar.
+const PHOTO_FIRST = "https://images.unsplash.com/photo-1787749755059-987f52076250?auto=format&fit=crop&w=900&h=675&q=75"
+const PHOTO_SECOND = "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=900&h=675&q=75"
 
 /**
  * Kalimat pengantar dua baris, satu paragraf pendukung, dan slider dua foto (geser untuk membandingkan).
@@ -24,7 +25,12 @@ export function HomeStatement() {
         <a className="link-arrow" href={routes.about}>Selengkapnya tentang kami</a>
       </div>
       <figure className="figure">
-        <RevealCompare first={{ src: PHOTO_FIRST }} second={{ src: PHOTO_SECOND }} label="Bandingkan dua foto ruang kerja" />
+        <RevealCompare
+          first={{ src: PHOTO_FIRST }}
+          second={{ src: PHOTO_SECOND }}
+          label="Bandingkan kantor lama dengan kantor modern"
+          tags={{ first: "Kantor lama", second: "Kantor modern" }}
+        />
         <figcaption className="mono-label" aria-hidden="true">
           <span>Geser untuk membandingkan</span>
         </figcaption>

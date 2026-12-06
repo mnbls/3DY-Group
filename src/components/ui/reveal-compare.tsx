@@ -12,8 +12,10 @@ export interface RevealCompareProps {
   first: { src: string; alt?: string }
   /** Foto yang tampak di sisi kanan garis pemisah. */
   second: { src: string; alt?: string }
-  /** Nama untuk pembaca layar, mis. "Bandingkan dua foto ruang kerja". */
+  /** Nama untuk pembaca layar, mis. "Bandingkan kantor lama dengan kantor modern". */
   label: string
+  /** Tulisan pendek di pojok atas tiap foto (opsional). Tersembunyi bagi pembaca layar karena `label` sudah menjelaskan. */
+  tags?: { first: string; second: string }
   /** Posisi awal garis pemisah, 0-100. */
   initialPosition?: number
   width?: number
@@ -27,6 +29,7 @@ export default function RevealCompare({
   first,
   second,
   label,
+  tags,
   initialPosition = 50,
   width = 900,
   height = 675,
@@ -92,6 +95,12 @@ export default function RevealCompare({
     >
       <img className="compare__img" src={second.src} alt={second.alt ?? ""} loading="lazy" width={width} height={height} draggable={false} />
       <img className="compare__img compare__img--top" src={first.src} alt={first.alt ?? ""} loading="lazy" width={width} height={height} draggable={false} />
+      {tags && (
+        <>
+          <span className="compare__tag compare__tag--first" aria-hidden="true">{tags.first}</span>
+          <span className="compare__tag compare__tag--second" aria-hidden="true">{tags.second}</span>
+        </>
+      )}
       <span className="compare__line" aria-hidden="true">
         <span className="compare__handle">
           <GripVertical size={18} strokeWidth={2} />

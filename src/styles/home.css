@@ -33,6 +33,9 @@
 .compare:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 .figure .compare__img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; filter: grayscale(.35) contrast(1.05); pointer-events: none; }
 .compare__img--top { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare__tag { position: absolute; top: .75rem; padding: .4rem .65rem; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--text-strong); font: 500 .72rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
+.compare__tag--first { left: .75rem; }
+.compare__tag--second { right: .75rem; }
 .compare__line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(11, 37, 64, .12); pointer-events: none; }
 .compare__handle { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; color: var(--text-strong); box-shadow: 0 2px 10px rgba(11, 37, 64, .28); transition: transform .15s ease; }
 .compare.is-dragging .compare__handle { transform: translate(-50%, -50%) scale(1.08); }

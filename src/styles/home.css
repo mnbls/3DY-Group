@@ -12,10 +12,6 @@
 .hero__liquid { --liquid-w: min(100%, 620px); width: var(--liquid-w); margin: -1rem 0 1.25rem calc(var(--liquid-w) * -.09); }
 .hero__fallback { color: var(--text-strong); display: block; font-size: clamp(3rem, 11vw, 9rem); text-align: left; padding: .2em 0 0 calc(var(--liquid-w) * .09); }
 .hero__lead { max-width: 46ch; font-size: 1.1rem; color: var(--text); margin-bottom: 2rem; }
-.hero__scroll { position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); text-decoration: none; margin: 0; }
-.hero__scroll::after { content: ""; display: block; width: 1px; height: 28px; margin: .6rem auto 0; background: var(--line-2); }
-.hero__scroll:hover { color: var(--text-strong); }
-.hero__side { position: absolute; right: 2rem; top: 50%; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg) translateY(50%); }
 
 /* ===== Pengantar ===== */
 .statement { padding: clamp(4rem, 8vw, 7rem) 0; }
@@ -120,7 +116,6 @@
 .cta-big .hero__cta { justify-content: center; }
 
 @media (max-width: 1024px) {
-  .hero__side { display: none; }
   .statement__grid, .values__grid { grid-template-columns: 1fr; gap: 2.25rem; }
   .values__head { position: static; }
   .figure { justify-self: start; max-width: 520px; }
@@ -134,7 +129,6 @@
 }
 @media (max-width: 720px) {
   .hero { padding-bottom: 5.5rem; }
-  .hero__scroll { display: none; }
   .stats > div:first-child { padding-left: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {

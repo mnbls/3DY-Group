@@ -43,10 +43,9 @@
 
 /* ===== Anak perusahaan: tumpukan kartu (src/components/ui/card-deck-carousel.tsx) ===== */
 .deck { display: grid; justify-items: center; gap: 1.25rem; text-align: center; }
-.deck__summary { margin: 0; max-width: 52ch; color: var(--muted); font-size: 1.05rem; }
-.cd { width: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(1.75rem, 4vh, 2.75rem); padding: 1.5rem 0 .5rem; outline: none; }
+.cd { width: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(1.5rem, 3.5svh, 2.25rem); padding: 1rem 0 .25rem; outline: none; }
 .cd:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
-.cd__deck { position: relative; width: var(--cd-w); aspect-ratio: var(--cd-aspect); touch-action: pan-y; }
+.cd__deck { position: relative; width: min(var(--cd-w), 38svh); aspect-ratio: var(--cd-aspect); touch-action: pan-y; }
 .cd__card { position: absolute; inset: 0; border-radius: var(--radius); overflow: hidden; display: grid; place-items: center; background: var(--text-strong); box-shadow: 0 1px 2px rgba(11, 37, 64, .08), 0 30px 60px -30px rgba(11, 37, 64, .45); transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .4s ease, filter .4s ease; will-change: transform; }
 .cd__card[data-top="1"] { cursor: grab; }
 .cd__card[data-drag="1"] { cursor: grabbing; transition: none; }
@@ -68,7 +67,6 @@
   .cd__card, .cd__card[data-fly="1"] { transition: opacity .3s ease; }
   .cd__cap { animation: none; }
 }
-.works__more { margin: 2.5rem 0 0; }
 
 /* ===== Bidang usaha ===== */
 .area-list { border-bottom: 1px solid var(--line); }

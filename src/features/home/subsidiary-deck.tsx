@@ -1,4 +1,3 @@
-import * as React from "react"
 import { SUBSIDIARIES, hasProfile, initials, sectorOf } from "@/data/subsidiaries"
 import CardDeckCarousel from "@/components/ui/card-deck-carousel"
 import { routes } from "@/lib/routes"
@@ -9,15 +8,12 @@ import { routes } from "@/lib/routes"
  */
 export function SubsidiaryDeck() {
   const filled = SUBSIDIARIES.filter(hasProfile)
-  const [top, setTop] = React.useState(0)
   if (filled.length === 0) return null
-  const current = filled[Math.min(top, filled.length - 1)]
 
   return (
     <div className="deck">
       <CardDeckCarousel
         ariaLabel="Anak perusahaan 3DY Group"
-        onChange={setTop}
         slides={filled.map((s) => ({
           image: s.photo,
           imageFocus: s.photoFocus,
@@ -26,9 +22,8 @@ export function SubsidiaryDeck() {
           mark: initials(s.name),
         }))}
       />
-      <p className="deck__summary">{current.summary}</p>
-      <a className="btn" href={routes.subsidiary(current.slug)}>
-        Lihat profil<span className="sr-only"> {current.name}</span>
+      <a className="btn" href={routes.subsidiaries}>
+        Lihat semua anak perusahaan
       </a>
     </div>
   )
